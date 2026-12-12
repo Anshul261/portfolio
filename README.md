@@ -5,15 +5,51 @@ on Cloudflare Pages at https://anshulraj.lucidlab.app/
 
 ## Design
 
-The visual style is editorial-tech: asymmetric typography, restrained warm neutrals,
-a dark-first palette, and a single red-orange accent. An interactive project index
-keeps the work easy to scan while providing a distinctive visual anchor.
+Retro-minimal, in Vercel's palette (colours taken from the Vercel DESIGN.md in
+awesome-design-md): ink `#171717`, canvas `#fafafa` / `#ffffff`, gray steps
+`#4d4d4d` / `#888888` / `#a1a1a1` / `#ebebeb`, and Link Blue `#0070f3` as the single
+accent. Dark mode is black with `#171717` panels. VT323 is the display face, IBM Plex
+Mono the text face. Faint scanlines, window chrome, and a blinking cursor carry the
+retro feel; generous whitespace keeps it minimal. All colours are tokens at the top of
+`styles.css`.
+
+## Game-style intro
+
+Once per browser session:
+
+1. **Boot screen** — BIOS-style log that reports the live GitHub project count.
+   Any key or click skips it.
+2. **The Keeper** — a hooded pixel-art figure (inline SVG, drawn on a 56×58 grid)
+   offers the site's sections as a menu. Arrow keys / W·S / J·K to choose, Enter or
+   1–6 to select, Esc to close. Choosing an option scrolls to that section.
+
+The menu can be reopened any time from **Menu** in the nav. Visitors who prefer reduced
+motion skip the boot and intro and land on the page directly.
+
+## Projects are pulled from GitHub
+
+`script.js` fetches public repos for `Anshul261` from the GitHub API on page load
+(cached in `sessionStorage` for 30 minutes). Projects with a `rank` in `OVERRIDES`
+are pinned first (the Springer-published dissertation is #1); the rest follow by latest
+push. Only relevant repos
+are shown:
+
+- every repo listed in `OVERRIDES` in `script.js` (with hand-written title, note, tags,
+  category, and optional `featured` badge), and
+- **any public repo tagged with the `portfolio` topic on GitHub.** To add a new project,
+  open the repo on GitHub, click the gear next to About, and add the topic `portfolio`.
+  No code change or redeploy needed.
+
+Stars, language, last-updated, and (for tagged repos) the description always come live
+from GitHub. Tagged repos are sorted into AI & Agents, ML & Research, or Tools by keywords.
+
+The six projects in `index.html` are the no-JS / GitHub-unreachable fallback.
 
 ## Files
 
-- `index.html` page content and metadata.
-- `styles.css` design tokens, the three type roles, layout, and responsive rules.
-- `script.js` theme toggle, mobile navigation, project filters, row reveal, active nav.
+- `index.html` page content, metadata, boot screen markup, static project fallback.
+- `styles.css` design tokens, both themes, layout, boot screen, responsive rules.
+- `script.js` GitHub pull, boot sequence, theme toggle, nav, filters, preview, copy.
 - `_headers` security and caching headers, read automatically by Cloudflare Pages.
 
 ## Run locally

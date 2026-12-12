@@ -10,8 +10,8 @@
     />
     <link rel="canonical" href="https://anshulraj.lucidlab.app/" />
     <meta name="author" content="Anshul Raj" />
-    <meta name="theme-color" content="#f2efe7" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#171815" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
 
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Anshul Raj | AI Developer" />
@@ -31,29 +31,38 @@
 
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2316150f'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='27' font-weight='700' fill='%23f6f3ea' text-anchor='middle'%3EAR%3C/text%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000000'/%3E%3Crect x='40' y='40' width='12' height='14' fill='%230070f3'/%3E%3Ctext x='8' y='40' font-family='monospace' font-size='26' font-weight='700' fill='%23fafafa'%3EAR%3C/text%3E%3C/svg%3E"
     />
 
     <script>
-      // Applied before paint so the correct theme never flashes.
-      document.documentElement.classList.add("js");
-      try {
-        var stored = localStorage.getItem("theme");
-        document.documentElement.dataset.theme = stored || "dark";
-      } catch (e) {
-        document.documentElement.dataset.theme = "light";
-      }
+      // Runs before paint: pick the theme and decide whether to play the boot screen.
+      (function () {
+        var root = document.documentElement;
+        root.classList.add("js");
+        var theme = "dark";
+        var booted = false;
+        try {
+          theme = localStorage.getItem("theme") || "dark";
+          booted = sessionStorage.getItem("booted") === "1";
+        } catch (e) {}
+        root.dataset.theme = theme;
+        var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (!booted && !calm) {
+          root.classList.add("booting");
+          // Failsafe: never leave the page behind the boot screen if script.js fails.
+          setTimeout(function () { root.classList.remove("booting"); }, 6000);
+        }
+      })();
     </script>
 
-    <link rel="preconnect" href="https://github.com" />
-    <link rel="preconnect" href="https://avatars.githubusercontent.com" crossorigin />
+    <link rel="preconnect" href="https://api.github.com" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=VT323&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=2" />
+    <link rel="stylesheet" href="styles.css?v=3" />
 
     <script type="application/ld+json">
       {
@@ -84,13 +93,51 @@
     </script>
   </head>
   <body>
+    <!-- Boot screen: shown once per session, skippable with any key or click. -->
+    <div class="boot" data-boot aria-hidden="true">
+      <div class="boot-inner">
+        <div class="boot-head">
+          <span>AR-BIOS v26.12</span>
+          <span>(C) 2026 Anshul Raj</span>
+        </div>
+        <pre class="boot-log" data-boot-log></pre>
+        <div class="boot-bar"><span data-boot-bar></span></div>
+        <p class="boot-skip">Press any key to skip<span class="cursor"></span></p>
+      </div>
+    </div>
+
+    <!-- Game-style intro: the Keeper offers the site's sections as a menu. -->
+    <div class="intro" data-intro role="dialog" aria-modal="true" aria-labelledby="intro-name" hidden>
+      <div class="intro-stage">
+        <div class="intro-figure">
+          <svg class="keeper" viewBox="0 0 56 58" shape-rendering="crispEdges" aria-hidden="true"><g class="keeper-body"><path class="px-k" d="M25 0h1v1h-1zM27 0h1v1h-1zM24 1h1v1h-1zM28 1h1v1h-1zM23 2h1v1h-1zM28 2h1v1h-1zM19 3h4v1h-4zM29 3h1v1h-1zM15 4h4v1h-4zM29 4h1v1h-1zM14 5h1v1h-1zM30 5h1v1h-1zM13 6h1v1h-1zM29 6h1v1h-1zM12 7h1v1h-1zM30 7h1v1h-1zM11 8h1v1h-1zM31 8h1v1h-1zM11 9h1v1h-1zM32 9h1v1h-1zM10 10h1v1h-1zM32 10h1v1h-1zM10 11h1v1h-1zM33 11h1v1h-1zM10 12h1v1h-1zM33 12h1v1h-1zM9 13h1v1h-1zM33 13h1v1h-1zM9 14h1v1h-1zM34 14h1v1h-1zM9 15h1v1h-1zM34 15h1v1h-1zM9 16h1v1h-1zM34 16h1v1h-1zM9 17h1v1h-1zM34 17h1v1h-1zM9 18h1v1h-1zM34 18h1v1h-1zM9 19h1v1h-1zM34 19h1v1h-1zM9 20h1v1h-1zM34 20h1v1h-1zM9 21h1v1h-1zM34 21h1v1h-1zM9 22h1v1h-1zM34 22h1v1h-1zM9 23h1v1h-1zM34 23h1v1h-1zM9 24h1v1h-1zM34 24h1v1h-1zM8 25h1v1h-1zM35 25h1v1h-1zM8 26h1v1h-1zM35 26h1v1h-1zM8 27h1v1h-1zM35 27h1v1h-1zM8 28h1v1h-1zM35 28h1v1h-1zM7 29h1v1h-1zM36 29h1v1h-1zM7 30h1v1h-1zM36 30h1v1h-1zM7 31h1v1h-1zM36 31h5v1h-5zM7 32h1v1h-1zM41 32h3v1h-3zM6 33h1v1h-1zM44 33h1v1h-1zM6 34h1v1h-1zM45 34h1v1h-1zM47 34h4v1h-4zM6 35h1v1h-1zM46 35h1v1h-1zM51 35h1v1h-1zM6 36h1v1h-1zM52 36h1v1h-1zM5 37h1v1h-1zM50 37h2v1h-2zM5 38h1v1h-1zM47 38h3v1h-3zM5 39h1v1h-1zM38 39h9v1h-9zM5 40h1v1h-1zM38 40h1v1h-1zM5 41h1v1h-1zM38 41h1v1h-1zM4 42h1v1h-1zM39 42h1v1h-1zM4 43h1v1h-1zM39 43h1v1h-1zM4 44h1v1h-1zM39 44h1v1h-1zM4 45h1v1h-1zM39 45h1v1h-1zM3 46h1v1h-1zM40 46h1v1h-1zM3 47h1v1h-1zM40 47h1v1h-1zM3 48h1v1h-1zM40 48h1v1h-1zM3 49h1v1h-1zM40 49h1v1h-1zM2 50h1v1h-1zM40 50h1v1h-1zM2 51h1v1h-1zM41 51h1v1h-1zM2 52h1v1h-1zM41 52h1v1h-1zM2 53h1v1h-1zM41 53h1v1h-1zM2 54h1v1h-1zM41 54h1v1h-1zM1 55h1v1h-1zM42 55h1v1h-1zM1 56h1v1h-1zM42 56h1v1h-1zM2 57h40v1h-40z"/><path class="px-c" d="M26 1h1v1h-1zM25 2h3v1h-3zM24 3h4v1h-4zM23 4h6v1h-6zM19 5h10v1h-10zM15 6h14v1h-14zM14 7h15v1h-15zM13 8h9v1h-9zM24 8h6v1h-6zM13 9h6v1h-6zM27 9h4v1h-4zM12 10h6v1h-6zM28 10h4v1h-4zM12 11h5v1h-5zM29 11h3v1h-3zM12 12h4v1h-4zM30 12h3v1h-3zM11 13h5v1h-5zM30 13h3v1h-3zM11 14h4v1h-4zM31 14h3v1h-3zM11 15h4v1h-4zM31 15h3v1h-3zM11 16h4v1h-4zM31 16h3v1h-3zM11 17h4v1h-4zM31 17h3v1h-3zM11 18h4v1h-4zM31 18h3v1h-3zM11 19h4v1h-4zM31 19h3v1h-3zM11 20h4v1h-4zM31 20h3v1h-3zM11 21h4v1h-4zM31 21h3v1h-3zM11 22h5v1h-5zM30 22h4v1h-4zM11 23h5v1h-5zM30 23h4v1h-4zM11 24h6v1h-6zM29 24h5v1h-5zM10 25h8v1h-8zM28 25h7v1h-7zM10 26h9v1h-9zM27 26h8v1h-8zM10 27h12v1h-12zM24 27h11v1h-11zM12 28h21v1h-21zM9 29h3v1h-3zM14 29h17v1h-17zM33 29h2v1h-2zM9 30h5v1h-5zM18 30h9v1h-9zM31 30h5v1h-5zM9 31h9v1h-9zM27 31h9v1h-9zM9 32h7v1h-7zM17 32h7v1h-7zM25 32h6v1h-6zM32 32h4v1h-4zM8 33h8v1h-8zM17 33h7v1h-7zM25 33h6v1h-6zM32 33h9v1h-9zM8 34h8v1h-8zM17 34h7v1h-7zM25 34h6v1h-6zM32 34h12v1h-12zM8 35h8v1h-8zM17 35h7v1h-7zM25 35h6v1h-6zM32 35h13v1h-13zM8 36h8v1h-8zM17 36h7v1h-7zM25 36h7v1h-7zM33 36h11v1h-11zM7 37h9v1h-9zM17 37h7v1h-7zM25 37h7v1h-7zM33 37h11v1h-11zM7 38h8v1h-8zM16 38h8v1h-8zM25 38h7v1h-7zM33 38h12v1h-12zM7 39h8v1h-8zM16 39h8v1h-8zM25 39h7v1h-7zM33 39h5v1h-5zM7 40h8v1h-8zM16 40h8v1h-8zM25 40h8v1h-8zM34 40h4v1h-4zM7 41h8v1h-8zM16 41h9v1h-9zM26 41h7v1h-7zM34 41h4v1h-4zM6 42h9v1h-9zM16 42h9v1h-9zM26 42h7v1h-7zM34 42h5v1h-5zM6 43h9v1h-9zM16 43h9v1h-9zM26 43h7v1h-7zM34 43h5v1h-5zM6 44h8v1h-8zM15 44h10v1h-10zM26 44h8v1h-8zM35 44h4v1h-4zM6 45h8v1h-8zM15 45h10v1h-10zM26 45h8v1h-8zM35 45h4v1h-4zM5 46h9v1h-9zM15 46h10v1h-10zM26 46h8v1h-8zM35 46h5v1h-5zM5 47h9v1h-9zM15 47h10v1h-10zM26 47h8v1h-8zM35 47h5v1h-5zM5 48h9v1h-9zM15 48h10v1h-10zM26 48h9v1h-9zM36 48h4v1h-4zM5 49h9v1h-9zM15 49h10v1h-10zM26 49h9v1h-9zM36 49h4v1h-4zM4 50h9v1h-9zM14 50h12v1h-12zM27 50h8v1h-8zM36 50h4v1h-4zM4 51h9v1h-9zM14 51h12v1h-12zM27 51h8v1h-8zM36 51h5v1h-5zM4 52h9v1h-9zM14 52h12v1h-12zM27 52h9v1h-9zM37 52h4v1h-4zM4 53h9v1h-9zM14 53h12v1h-12zM27 53h9v1h-9zM37 53h4v1h-4zM4 54h9v1h-9zM14 54h12v1h-12zM27 54h9v1h-9zM37 54h4v1h-4zM3 55h10v1h-10zM14 55h12v1h-12zM27 55h9v1h-9zM37 55h5v1h-5zM3 56h9v1h-9zM13 56h13v1h-13zM27 56h10v1h-10zM38 56h4v1h-4z"/><path class="px-d" d="M22 8h2v1h-2zM19 9h8v1h-8zM18 10h2v1h-2zM26 10h2v1h-2zM17 11h1v1h-1zM28 11h1v1h-1zM16 12h2v1h-2zM28 12h2v1h-2zM16 13h1v1h-1zM29 13h1v1h-1zM15 14h2v1h-2zM29 14h2v1h-2zM15 15h1v1h-1zM30 15h1v1h-1zM15 16h1v1h-1zM30 16h1v1h-1zM15 17h1v1h-1zM30 17h1v1h-1zM15 18h1v1h-1zM30 18h1v1h-1zM15 19h1v1h-1zM30 19h1v1h-1zM15 20h1v1h-1zM30 20h1v1h-1zM15 21h2v1h-2zM29 21h2v1h-2zM16 22h1v1h-1zM29 22h1v1h-1zM16 23h2v1h-2zM28 23h2v1h-2zM17 24h1v1h-1zM28 24h1v1h-1zM18 25h2v1h-2zM26 25h2v1h-2zM19 26h8v1h-8zM22 27h2v1h-2zM10 28h2v1h-2zM33 28h2v1h-2zM12 29h2v1h-2zM31 29h2v1h-2zM14 30h4v1h-4zM27 30h4v1h-4zM18 31h9v1h-9zM16 32h1v1h-1zM24 32h1v1h-1zM31 32h1v1h-1zM16 33h1v1h-1zM24 33h1v1h-1zM31 33h1v1h-1zM16 34h1v1h-1zM24 34h1v1h-1zM31 34h1v1h-1zM16 35h1v1h-1zM24 35h1v1h-1zM31 35h1v1h-1zM16 36h1v1h-1zM24 36h1v1h-1zM32 36h1v1h-1zM16 37h1v1h-1zM24 37h1v1h-1zM32 37h1v1h-1zM15 38h1v1h-1zM24 38h1v1h-1zM32 38h1v1h-1zM15 39h1v1h-1zM24 39h1v1h-1zM32 39h1v1h-1zM15 40h1v1h-1zM24 40h1v1h-1zM33 40h1v1h-1zM15 41h1v1h-1zM25 41h1v1h-1zM33 41h1v1h-1zM15 42h1v1h-1zM25 42h1v1h-1zM33 42h1v1h-1zM15 43h1v1h-1zM25 43h1v1h-1zM33 43h1v1h-1zM14 44h1v1h-1zM25 44h1v1h-1zM34 44h1v1h-1zM14 45h1v1h-1zM25 45h1v1h-1zM34 45h1v1h-1zM14 46h1v1h-1zM25 46h1v1h-1zM34 46h1v1h-1zM14 47h1v1h-1zM25 47h1v1h-1zM34 47h1v1h-1zM14 48h1v1h-1zM25 48h1v1h-1zM35 48h1v1h-1zM14 49h1v1h-1zM25 49h1v1h-1zM35 49h1v1h-1zM13 50h1v1h-1zM26 50h1v1h-1zM35 50h1v1h-1zM13 51h1v1h-1zM26 51h1v1h-1zM35 51h1v1h-1zM13 52h1v1h-1zM26 52h1v1h-1zM36 52h1v1h-1zM13 53h1v1h-1zM26 53h1v1h-1zM36 53h1v1h-1zM13 54h1v1h-1zM26 54h1v1h-1zM36 54h1v1h-1zM13 55h1v1h-1zM26 55h1v1h-1zM36 55h1v1h-1zM12 56h1v1h-1zM26 56h1v1h-1zM37 56h1v1h-1z"/><path class="px-r" d="M26 0h1v1h-1zM25 1h1v1h-1zM27 1h1v1h-1zM24 2h1v1h-1zM23 3h1v1h-1zM28 3h1v1h-1zM19 4h4v1h-4zM15 5h4v1h-4zM29 5h1v1h-1zM14 6h1v1h-1zM13 7h1v1h-1zM29 7h1v1h-1zM12 8h1v1h-1zM30 8h1v1h-1zM12 9h1v1h-1zM31 9h1v1h-1zM11 10h1v1h-1zM11 11h1v1h-1zM32 11h1v1h-1zM11 12h1v1h-1zM10 13h1v1h-1zM10 14h1v1h-1zM10 15h1v1h-1zM10 16h1v1h-1zM10 17h1v1h-1zM10 18h1v1h-1zM10 19h1v1h-1zM10 20h1v1h-1zM10 21h1v1h-1zM10 22h1v1h-1zM10 23h1v1h-1zM10 24h1v1h-1zM9 25h1v1h-1zM9 26h1v1h-1zM9 27h1v1h-1zM9 28h1v1h-1zM8 29h1v1h-1zM35 29h1v1h-1zM8 30h1v1h-1zM8 31h1v1h-1zM8 32h1v1h-1zM36 32h5v1h-5zM7 33h1v1h-1zM41 33h3v1h-3zM7 34h1v1h-1zM44 34h1v1h-1zM7 35h1v1h-1zM45 35h1v1h-1zM7 36h1v1h-1zM6 37h1v1h-1zM6 38h1v1h-1zM6 39h1v1h-1zM6 40h1v1h-1zM6 41h1v1h-1zM5 42h1v1h-1zM5 43h1v1h-1zM5 44h1v1h-1zM5 45h1v1h-1zM4 46h1v1h-1zM4 47h1v1h-1zM4 48h1v1h-1zM4 49h1v1h-1zM3 50h1v1h-1zM3 51h1v1h-1zM3 52h1v1h-1zM3 53h1v1h-1zM3 54h1v1h-1zM2 55h1v1h-1zM2 56h1v1h-1z"/><path class="px-s" d="M20 10h6v1h-6zM18 11h10v1h-10zM18 12h10v1h-10zM17 13h12v1h-12zM17 14h12v1h-12zM16 15h14v1h-14zM16 16h14v1h-14zM16 17h14v1h-14zM16 18h4v1h-4zM22 18h3v1h-3zM27 18h3v1h-3zM16 19h14v1h-14zM16 20h14v1h-14zM17 21h12v1h-12zM17 22h12v1h-12zM18 23h10v1h-10zM18 24h10v1h-10zM20 25h6v1h-6z"/><path class="px-h" d="M47 35h4v1h-4zM44 36h8v1h-8zM44 37h6v1h-6zM45 38h2v1h-2z"/><path class="px-e" d="M20 18h2v1h-2zM25 18h2v1h-2z"/></g><g class="keeper-orb"><path class="px-g" d="M47 23h2v1h-2zM45 24h6v1h-6zM44 25h2v1h-2zM50 25h2v1h-2zM44 26h1v1h-1zM51 26h1v1h-1zM43 27h2v1h-2zM51 27h2v1h-2zM43 28h2v1h-2zM51 28h2v1h-2zM44 29h1v1h-1zM51 29h1v1h-1zM44 30h2v1h-2zM50 30h2v1h-2zM45 31h6v1h-6zM47 32h2v1h-2z"/><path class="px-o" d="M46 25h4v1h-4zM45 26h1v1h-1zM49 26h2v1h-2zM45 27h1v1h-1zM49 27h2v1h-2zM45 28h1v1h-1zM48 28h3v1h-3zM45 29h6v1h-6zM46 30h4v1h-4z"/><path class="px-w" d="M46 26h3v1h-3zM46 27h3v1h-3zM46 28h2v1h-2z"/></g></svg>
+          <div class="intro-floor" aria-hidden="true"></div>
+        </div>
+        <div class="intro-dialog">
+          <div class="intro-name" id="intro-name">The Keeper</div>
+          <p class="intro-line" data-intro-line aria-live="polite"></p>
+          <ol class="intro-options" data-intro-options>
+            <li><button type="button" data-go="#work"><span class="opt-key">1</span><span class="opt-label">Show me the work</span><span class="opt-hint">Projects</span></button></li>
+            <li><button type="button" data-go="#capabilities"><span class="opt-key">2</span><span class="opt-label">Teach me the craft</span><span class="opt-hint">Expertise</span></button></li>
+            <li><button type="button" data-go="#research"><span class="opt-key">3</span><span class="opt-label">Open the archive</span><span class="opt-hint">Research</span></button></li>
+            <li><button type="button" data-go="#background"><span class="opt-key">4</span><span class="opt-label">Tell me the story</span><span class="opt-hint">Background</span></button></li>
+            <li><button type="button" data-go="#contact"><span class="opt-key">5</span><span class="opt-label">Send a message</span><span class="opt-hint">Contact</span></button></li>
+            <li><button type="button" data-go="#home"><span class="opt-key">6</span><span class="opt-label">I'll find my own way</span><span class="opt-hint">Enter site</span></button></li>
+          </ol>
+          <p class="intro-help"><span>&uarr;&darr; choose</span><span>Enter select</span><span>Esc skip</span></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="crt" aria-hidden="true"></div>
+
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header">
       <nav class="nav" aria-label="Primary navigation">
         <a class="brand" href="#home" aria-label="Anshul Raj, home">
-          <span class="brand-mark">AR</span>
-          <span><strong>Anshul Raj</strong><small>AI developer</small></span>
+          <span class="brand-mark">AR<span class="cursor"></span></span>
+          <span class="brand-path">~/anshul-raj</span>
         </a>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
           <span class="sr-only">Open navigation</span><span></span><span></span>
@@ -98,8 +145,9 @@
         <div class="nav-links" id="nav-links">
           <a href="#work">Work</a><a href="#capabilities">Expertise</a>
           <a href="#background">Background</a><a href="#contact">Contact</a>
-          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme">
-            <span data-theme-label>Dark</span>
+          <button class="nav-btn" type="button" data-open-intro>Menu</button>
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme">
+            <span class="theme-led" aria-hidden="true"></span><span data-theme-label>Light</span>
           </button>
         </div>
       </nav>
@@ -107,85 +155,94 @@
 
     <main id="main">
       <section class="hero section" id="home">
-        <div class="hero-kicker rise">
-          <span class="eyebrow">Portfolio / 2026</span>
-          <span class="availability"><i></i> Open to conversations</span>
-        </div>
-        <div class="hero-title rise">
-          <h1>I build AI that<br /><em>does the work.</em></h1>
-        </div>
-        <div class="hero-detail rise">
-          <p class="hero-intro">
-            AI developer at Alpha Data, leading pre-sales discovery and engineering delivery for
-            ambitious AI programmes.
-          </p>
-          <p class="hero-copy">
-            I work with government, banking, insurance, and large enterprise teams across agentic
-            applications, private LLM deployments, retrieval, and applied machine learning.
-          </p>
-          <div class="hero-actions">
-            <a class="button primary" href="#work">Explore selected work <span>&#8600;</span></a>
-            <a class="text-link" href="#contact">Start a conversation</a>
+        <div class="hero-main">
+          <p class="prompt rise"><span class="prompt-sign">$</span> whoami</p>
+          <h1 class="rise">
+            I build AI that<br /><em>does the work.</em><span class="cursor cursor-lg" aria-hidden="true"></span>
+          </h1>
+          <div class="hero-detail rise">
+            <p class="hero-intro">
+              AI developer at Alpha Data, leading pre-sales discovery and engineering delivery for
+              ambitious AI programmes.
+            </p>
+            <p class="hero-copy">
+              Government, banking, insurance, and enterprise teams. Agentic applications, private
+              LLM deployments, retrieval, and applied machine learning.
+            </p>
+            <div class="hero-actions">
+              <a class="button primary" href="#work">Explore work <span aria-hidden="true">&darr;</span></a>
+              <a class="text-link" href="#contact">Start a conversation</a>
+            </div>
           </div>
         </div>
-        <figure class="portrait-frame rise">
-          <img src="images/photo.png" alt="Portrait of Anshul Raj" width="1247" height="1261" fetchpriority="high" />
-          <figcaption><span>Based in the UAE</span><span>Working globally</span></figcaption>
-        </figure>
-        <div class="hero-proof" aria-label="Portfolio summary">
-          <div><strong>06</strong><span>Public projects</span></div>
-          <div><strong>01</strong><span>Publication</span></div>
-          <div><strong>02</strong><span>Degrees</span></div>
-          <div><strong>Agents</strong><span>Current focus</span></div>
-        </div>
+        <dl class="hero-proof" aria-label="Portfolio summary">
+          <div><dt>Projects</dt><dd data-repo-count>20+</dd></div>
+          <div><dt>Publication</dt><dd>01</dd></div>
+          <div><dt>Degrees</dt><dd>02</dd></div>
+          <div><dt>Focus</dt><dd>Agents</dd></div>
+        </dl>
       </section>
 
       <section class="work section" id="work">
         <header class="section-head">
           <span class="eyebrow">01 / Selected work</span>
           <h2>Systems, experiments,<br />and research.</h2>
-          <p>Six public projects spanning governed agent teams, retrieval, and applied research.</p>
+          <p>
+            Pulled live from
+            <a href="https://github.com/Anshul261" target="_blank" rel="noreferrer">github.com/Anshul261</a>,
+            pinned work first, then latest activity. <span class="sync" data-sync-status>Static list</span>
+          </p>
         </header>
 
-        <div class="filters" role="group" aria-label="Filter projects by category">
-          <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">All <span>06</span></button>
-          <button class="filter" type="button" data-filter="agents" aria-pressed="false">Agents <span>04</span></button>
-          <button class="filter" type="button" data-filter="research" aria-pressed="false">Research <span>02</span></button>
+        <div class="filters" role="group" aria-label="Filter projects by category" data-filters>
+          <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">All <span data-count="all">06</span></button>
+          <button class="filter" type="button" data-filter="agents" aria-pressed="false">AI &amp; Agents <span data-count="agents">04</span></button>
+          <button class="filter" type="button" data-filter="research" aria-pressed="false">ML &amp; Research <span data-count="research">02</span></button>
+          <button class="filter" type="button" data-filter="tools" aria-pressed="false" hidden>Tools <span data-count="tools">00</span></button>
         </div>
         <p class="sr-only" role="status" data-filter-status></p>
 
         <div class="project-stage">
-          <aside class="project-preview" aria-live="polite">
-            <div class="preview-orbit" aria-hidden="true"><span></span><span></span><span></span></div>
-            <span class="preview-number" data-preview-number>01</span>
-            <div class="preview-copy">
-              <span class="eyebrow" data-preview-type>Governed agent team</span>
-              <h3 data-preview-title>Workspace Council</h3>
-              <p data-preview-note>Research, critique, approval, and publishing in one coordinated system.</p>
+          <aside class="window project-preview" aria-live="polite">
+            <div class="window-bar"><span data-preview-file>Bachelors_Dissertation</span><span class="window-dots" aria-hidden="true"><i></i><i></i></span></div>
+            <div class="preview-body">
+              <div class="preview-top">
+                <span class="preview-number" data-preview-number>01</span>
+                <span class="eyebrow" data-preview-type>Published research</span>
+              </div>
+              <h3 data-preview-title>Early Detection of Cardiovascular Diseases</h3>
+              <p data-preview-note>Published by Springer in 2025. ML methods for earlier detection of cardiovascular disease.</p>
+              <dl class="preview-meta">
+                <div><dt>lang</dt><dd data-preview-lang>Jupyter</dd></div>
+                <div><dt>stars</dt><dd data-preview-stars>0</dd></div>
+                <div><dt>updated</dt><dd data-preview-updated>&mdash;</dd></div>
+              </dl>
             </div>
           </aside>
 
-          <div class="project-list">
-            <a class="project-row stepin is-current" data-category="agents" data-preview-number="01" data-preview-type="Governed agent team" data-preview-title="Workspace Council" data-preview-note="Research, critique, approval, and publishing in one coordinated system." href="https://github.com/Anshul261/workspace-council" target="_blank" rel="noreferrer">
-              <span class="project-number">01</span><span class="project-copy"><strong>Workspace Council</strong><small>Agno / MCP / AG-UI / CopilotKit</small></span><span class="project-arrow">&#8599;</span>
+          <div class="project-list" data-project-list>
+            <!-- Static fallback; replaced by the live GitHub list once it loads. -->
+            <a class="project-row is-current" data-category="research" data-preview-number="01" data-preview-file="Bachelors_Dissertation" data-preview-type="Published research" data-preview-title="Early Detection of Cardiovascular Diseases" data-preview-note="Published by Springer in 2025. ML methods for earlier detection of cardiovascular disease." data-preview-lang="Jupyter" data-preview-stars="0" data-preview-updated="&mdash;" href="https://github.com/Anshul261/Bachelors_Dissertation" target="_blank" rel="noreferrer">
+              <span class="project-number">01</span><span class="project-copy"><strong>Early Detection of Cardiovascular Diseases</strong><small>Research / Springer publication / 2025</small></span><span class="project-arrow">&#8599;</span>
             </a>
-            <a class="project-row stepin" data-category="agents" data-preview-number="02" data-preview-type="Agent architecture" data-preview-title="Agentic AI AGNO" data-preview-note="Tools become decisions, not fixed pipeline steps." href="https://github.com/Anshul261/Agentic-AI-AGNO" target="_blank" rel="noreferrer">
-              <span class="project-number">02</span><span class="project-copy"><strong>Agentic AI AGNO</strong><small>MCP / Agents / Tool use</small></span><span class="project-arrow">&#8599;</span>
+            <a class="project-row" data-category="agents" data-preview-number="02" data-preview-file="workspace-council" data-preview-type="Governed agent team" data-preview-title="Workspace Council" data-preview-note="Research, critique, approval, and publishing in one coordinated system." data-preview-lang="TypeScript" data-preview-stars="1" data-preview-updated="&mdash;" href="https://github.com/Anshul261/workspace-council" target="_blank" rel="noreferrer">
+              <span class="project-number">02</span><span class="project-copy"><strong>Workspace Council</strong><small>Agno / MCP / AG-UI / CopilotKit</small></span><span class="project-arrow">&#8599;</span>
             </a>
-            <a class="project-row stepin" data-category="agents" data-preview-number="03" data-preview-type="Retrieval system" data-preview-title="Agentic RAG" data-preview-note="Retrieval becomes a choice inside the reasoning loop." href="https://github.com/Anshul261/agentic_rag" target="_blank" rel="noreferrer">
-              <span class="project-number">03</span><span class="project-copy"><strong>Agentic RAG</strong><small>TypeScript / Retrieval / LLMs</small></span><span class="project-arrow">&#8599;</span>
+            <a class="project-row" data-category="agents" data-preview-number="03" data-preview-file="Agentic-AI-AGNO" data-preview-type="Agent architecture" data-preview-title="Agentic AI AGNO" data-preview-note="Tools become decisions, not fixed pipeline steps." data-preview-lang="HTML" data-preview-stars="1" data-preview-updated="&mdash;" href="https://github.com/Anshul261/Agentic-AI-AGNO" target="_blank" rel="noreferrer">
+              <span class="project-number">03</span><span class="project-copy"><strong>Agentic AI AGNO</strong><small>MCP / Agents / Tool use</small></span><span class="project-arrow">&#8599;</span>
             </a>
-            <a class="project-row stepin" data-category="agents" data-preview-number="04" data-preview-type="Analytics agent" data-preview-title="Data Agent" data-preview-note="Natural language translated into structured analysis." href="https://github.com/Anshul261/data_agent" target="_blank" rel="noreferrer">
-              <span class="project-number">04</span><span class="project-copy"><strong>Data Agent</strong><small>TypeScript / Analytics / Automation</small></span><span class="project-arrow">&#8599;</span>
+            <a class="project-row" data-category="agents" data-preview-number="04" data-preview-file="agentic_rag" data-preview-type="Retrieval system" data-preview-title="Agentic RAG" data-preview-note="Retrieval becomes a choice inside the reasoning loop." data-preview-lang="TypeScript" data-preview-stars="0" data-preview-updated="&mdash;" href="https://github.com/Anshul261/agentic_rag" target="_blank" rel="noreferrer">
+              <span class="project-number">04</span><span class="project-copy"><strong>Agentic RAG</strong><small>TypeScript / Retrieval / LLMs</small></span><span class="project-arrow">&#8599;</span>
             </a>
-            <a class="project-row stepin" data-category="research" data-preview-number="05" data-preview-type="Adversarial ML research" data-preview-title="Robust ML for Financial Fraud Detection" data-preview-note="Unified model baselines tested against black-box adversarial attacks." href="https://github.com/Anshul261/Masters-Dissertation" target="_blank" rel="noreferrer">
-              <span class="project-number">05</span><span class="project-copy"><strong>Robust ML for Financial Fraud Detection</strong><small>Jupyter / CatBoost / Adversarial ML</small></span><span class="project-arrow">&#8599;</span>
+            <a class="project-row" data-category="agents" data-preview-number="05" data-preview-file="data_agent" data-preview-type="Analytics agent" data-preview-title="Data Agent" data-preview-note="Natural language translated into structured analysis." data-preview-lang="TypeScript" data-preview-stars="0" data-preview-updated="&mdash;" href="https://github.com/Anshul261/data_agent" target="_blank" rel="noreferrer">
+              <span class="project-number">05</span><span class="project-copy"><strong>Data Agent</strong><small>TypeScript / Analytics / Automation</small></span><span class="project-arrow">&#8599;</span>
             </a>
-            <a class="project-row stepin" data-category="research" data-preview-number="06" data-preview-type="Published research" data-preview-title="Early Detection of Cardiovascular Diseases" data-preview-note="The research project behind a Springer publication in 2025." href="https://github.com/Anshul261/Bachelors_Dissertation" target="_blank" rel="noreferrer">
-              <span class="project-number">06</span><span class="project-copy"><strong>Early Detection of Cardiovascular Diseases</strong><small>Research / Springer publication / 2025</small></span><span class="project-arrow">&#8599;</span>
+            <a class="project-row" data-category="research" data-preview-number="06" data-preview-file="Masters-Dissertation" data-preview-type="Adversarial ML research" data-preview-title="Robust ML for Financial Fraud Detection" data-preview-note="Unified model baselines tested against black-box adversarial attacks." data-preview-lang="Jupyter" data-preview-stars="0" data-preview-updated="&mdash;" href="https://github.com/Anshul261/Masters-Dissertation" target="_blank" rel="noreferrer">
+              <span class="project-number">06</span><span class="project-copy"><strong>Robust ML for Financial Fraud Detection</strong><small>Jupyter / CatBoost / Adversarial ML</small></span><span class="project-arrow">&#8599;</span>
             </a>
           </div>
         </div>
+        <div class="list-more"><button class="button" type="button" data-show-more hidden>Show all <span data-more-count></span></button></div>
       </section>
 
       <section class="capabilities section" id="capabilities">
@@ -193,20 +250,25 @@
           <span class="eyebrow">02 / Expertise</span>
           <h2>From raw context<br />to reliable action.</h2>
         </header>
-        <div class="capability-grid">
-          <article class="capability featured"><span>01</span><h3>Agentic systems</h3><p>Tool-using agents, MCP servers, retrieval pipelines, and evaluation harnesses that keep outputs grounded.</p><div class="signal" aria-hidden="true"><i></i><i></i><i></i><i></i></div></article>
-          <article class="capability"><span>02</span><h3>AI solution strategy</h3><p>Pre-sales discovery, solution architecture, and translating complex requirements into credible delivery plans.</p></article>
-          <article class="capability"><span>03</span><h3>Machine learning</h3><p>Feature work, model training, evaluation, and error analysis across supervised and deep learning.</p></article>
-          <article class="capability offset"><span>04</span><h3>Data foundations</h3><p>Analytics, statistics, and data engineering, because model quality rarely outruns data quality.</p></article>
-        </div>
+        <ol class="capability-grid">
+          <li class="capability"><span>01</span><h3>Agentic systems</h3><p>Tool-using agents, MCP servers, retrieval pipelines, and evaluation harnesses that keep outputs grounded.</p></li>
+          <li class="capability"><span>02</span><h3>AI solution strategy</h3><p>Pre-sales discovery, solution architecture, and translating complex requirements into credible delivery plans.</p></li>
+          <li class="capability"><span>03</span><h3>Machine learning</h3><p>Feature work, model training, evaluation, and error analysis across supervised and deep learning.</p></li>
+          <li class="capability"><span>04</span><h3>Data foundations</h3><p>Analytics, statistics, and data engineering, because model quality rarely outruns data quality.</p></li>
+        </ol>
       </section>
 
       <section class="publication section" id="research">
-        <span class="eyebrow">03 / Published research</span>
-        <div class="publication-grid">
-          <div><span class="publication-mark">S</span><p>Springer<br />2025</p></div>
-          <h2>Early Detection<br />of Cardiovascular<br />Diseases</h2>
-          <div class="publication-copy"><p>A research chapter connecting predictive analytics and machine learning methods to earlier cardiovascular disease detection.</p><a class="button ink" href="https://link.springer.com/chapter/10.1007/978-981-96-1758-6_29" target="_blank" rel="noreferrer">Read publication <span>&#8599;</span></a></div>
+        <div class="window publication-card">
+          <div class="window-bar"><span>published_research.txt</span><span class="window-dots" aria-hidden="true"><i></i><i></i></span></div>
+          <div class="publication-grid">
+            <div class="publication-side"><span class="eyebrow">03 / Published research</span><p>Springer &middot; 2025</p></div>
+            <h2>Early Detection of Cardiovascular Diseases</h2>
+            <div class="publication-copy">
+              <p>A research chapter connecting predictive analytics and machine learning methods to earlier cardiovascular disease detection.</p>
+              <a class="button primary" href="https://link.springer.com/chapter/10.1007/978-981-96-1758-6_29" target="_blank" rel="noreferrer">Read publication <span aria-hidden="true">&#8599;</span></a>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -224,8 +286,8 @@
 
       <section class="contact section" id="contact">
         <span class="eyebrow">05 / Contact</span>
-        <p class="contact-kicker">Have a difficult AI problem?</p>
-        <h2>Let's make it<br /><em>work.</em></h2>
+        <p class="prompt"><span class="prompt-sign">$</span> echo "Have a difficult AI problem?"</p>
+        <h2>Let's make it<br /><em>work.</em><span class="cursor cursor-lg" aria-hidden="true"></span></h2>
         <div class="contact-footer">
           <button class="button primary" type="button" data-copy="anshulraj@gmail.com" aria-describedby="copy-status"><span class="copy-address">anshulraj@gmail.com</span><span data-copy-verb>Copy</span></button>
           <div class="social-links"><a href="https://www.linkedin.com/in/anshul-raj-372740202/" target="_blank" rel="noreferrer">LinkedIn &#8599;</a><a href="https://github.com/Anshul261" target="_blank" rel="noreferrer">GitHub &#8599;</a></div>
@@ -234,7 +296,7 @@
       </section>
     </main>
 
-    <footer class="footer"><p>&copy; <span data-year>2026</span> Anshul Raj</p><p>AI developer / UAE</p><a href="#home">Back to top &#8593;</a></footer>
-    <script src="script.js?v=2" defer></script>
+    <footer class="footer"><p>&copy; <span data-year>2026</span> Anshul Raj</p><p>AI developer / UAE</p><a href="#home">Back to top &uarr;</a></footer>
+    <script src="script.js?v=3" defer></script>
   </body>
 </html>
