@@ -266,6 +266,9 @@ img { display: block; max-width: 100%; }
    ========================================================================== */
 .intro { position: fixed; inset: 0; z-index: 35; display: grid; place-items: center; padding: var(--pad); overflow-y: auto; background: radial-gradient(ellipse 60% 50% at 30% 55%, rgba(0, 112, 243, .07), transparent 70%), #000000; color: #fafafa; }
 .intro[hidden] { display: none; }
+/* Shown from first paint on load so the page never flashes before the menu opens. */
+.js.intro-pending .intro[hidden] { display: grid; }
+.intro-pending body { overflow: hidden; }
 .intro-open body { overflow: hidden; }
 .intro-stage { display: grid; grid-template-columns: minmax(200px, .9fr) minmax(300px, 1.1fr); gap: clamp(1.5rem, 5vw, 4.5rem); align-items: end; width: min(100%, 1040px); animation: intro-in .7s steps(6) both; }
 .intro-figure { position: relative; }

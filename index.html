@@ -47,10 +47,15 @@
         } catch (e) {}
         root.dataset.theme = theme;
         var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        if (!booted && !calm) {
-          root.classList.add("booting");
-          // Failsafe: never leave the page behind the boot screen if script.js fails.
-          setTimeout(function () { root.classList.remove("booting"); }, 6000);
+        if (!calm) {
+          // The Keeper's menu greets every page load; the boot screen plays once per session.
+          root.classList.add("intro-pending");
+          if (!booted) root.classList.add("booting");
+          // Failsafe: never leave the page covered if script.js fails to load.
+          setTimeout(function () {
+            if (!root.classList.contains("intro-open")) root.classList.remove("intro-pending");
+            root.classList.remove("booting");
+          }, 6000);
         }
       })();
     </script>

@@ -156,6 +156,8 @@ function finishBoot() {
 
   if (!bootEl || !root.classList.contains("booting")) {
     root.classList.remove("booting");
+    // No boot this time (already seen this session): go straight to the Keeper.
+    if (!prefersReducedMotion) openIntro();
     return;
   }
   // Open the Keeper's menu underneath, so the boot screen's power-off reveals it.
@@ -267,6 +269,7 @@ function openIntro(returning = false) {
   introOpenedAt = performance.now();
   closeNav();
   intro.hidden = false;
+  root.classList.remove("intro-pending");
   intro.classList.remove("is-off", "is-ready");
   root.classList.add("intro-open");
   pageRegions.forEach((el) => (el.inert = true));
