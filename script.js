@@ -262,6 +262,7 @@ function openIntro(returning = false) {
   introIndex = 0;
   introOpen = true;
   sound.play("open");
+  sound.setMusicLevel(0.5);
   introOpenedAt = performance.now();
   closeNav();
   intro.hidden = false;
@@ -279,6 +280,7 @@ function closeIntro(target) {
   if (!intro || !introOpen) return;
   introOpen = false;
   clearInterval(typeTimer);
+  sound.setMusicLevel(0.2); // background level while reading
   intro.classList.add("is-off");
   setTimeout(() => {
     intro.hidden = true;

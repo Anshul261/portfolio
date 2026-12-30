@@ -1,4 +1,4 @@
-/* Soft retro sounds, synthesised with Web Audio: no files, no library.
+/* Menu sounds, synthesised with Web Audio, over an original synth loop (audio/loop.mp3).
    Off until the visitor turns them on. All notes are A minor pentatonic so overlaps stay in key. */
 (function () {
   const A2 = 110, C3 = 130.8, D3 = 146.8, E3 = 164.8, A3 = 220, A4 = 440, C5 = 523.3, E5 = 659.3, G5 = 784, A5 = 880;
@@ -53,6 +53,37 @@
   } catch { /* storage unavailable; stay silent */ }
   let ctx;
   let out;
+  let music;
+  let musicLevel = 0.5;
+
+  // The file has a quarter second of extra loop at each end, so looping inside it hides MP3 padding.
+  const LOOP_START = 0.2;
+  const LOOP_LENGTH = 38.4;
+
+  async function startMusic() {
+    music = ctx.createGain();
+    music.gain.value = 0;
+    music.connect(ctx.destination);
+    try {
+      const res = await fetch("audio/loop.mp3?v=1");
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const source = ctx.createBufferSource();
+      source.buffer = await ctx.decodeAudioData(await res.arrayBuffer());
+      source.loop = true;
+      source.loopStart = LOOP_START;
+      source.loopEnd = LOOP_START + LOOP_LENGTH;
+      source.connect(music);
+      source.start(0, LOOP_START);
+      setMusicLevel(musicLevel);
+    } catch (error) {
+      console.warn("Music could not load; menu sounds still work.", error);
+    }
+  }
+
+  function setMusicLevel(level) {
+    musicLevel = level;
+    music?.gain.setTargetAtTime(level, ctx.currentTime, 0.6);
+  }
 
   // Browsers only start audio from a click, tap or key press.
   async function unlock() {
@@ -60,10 +91,18 @@
     if (!ctx) {
       ctx = new AudioContext();
       out = createOutput(ctx);
+      startMusic();
     }
     if (ctx.state === "suspended") await ctx.resume();
   }
   ["pointerdown", "keydown"].forEach((type) => window.addEventListener(type, unlock));
+
+  // Go quiet while the tab is in the background.
+  document.addEventListener("visibilitychange", () => {
+    if (!ctx || !on) return;
+    if (document.hidden) ctx.suspend();
+    else ctx.resume();
+  });
 
   const ready = () => on && ctx?.state === "running";
 
@@ -76,6 +115,7 @@
     speak(char) {
       if (ready()) scheduleVoice(ctx, out, ctx.currentTime, char);
     },
+    setMusicLevel,
     async toggle() {
       on = !on;
       try {

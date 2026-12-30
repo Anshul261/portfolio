@@ -20,8 +20,8 @@ Once per browser session:
 
 1. **Boot screen** — BIOS-style log that reports the live GitHub project count.
    Any key or click skips it.
-2. **The Keeper** — a hooded pixel-art figure (inline SVG, drawn on a 56×58 grid)
-   offers the site's sections as a menu. Arrow keys / W·S / J·K to choose, Enter or
+2. **The Keeper** — a hooded pixel-art warrior before an eclipse (`images/keeper.png`, eight
+   220px frames) offers the site's sections as a menu. Arrow keys / W·S / J·K to choose, Enter or
    1–6 to select, Esc to close. Choosing an option scrolls to that section.
 
 The menu can be reopened any time from **Menu** in the nav. Visitors who prefer reduced
@@ -54,7 +54,10 @@ The four "More projects" rows in `index.html` are the no-JS / GitHub-unreachable
 - `index.html` page content, metadata, boot screen markup, static project fallback.
 - `styles.css` design tokens, both themes, layout, boot screen, responsive rules.
 - `script.js` GitHub pull, boot sequence, theme toggle, nav, filters, copy.
-- `sound.js` menu sounds, synthesised with Web Audio. Off until the visitor turns them on.
+- `sound.js` menu sounds, synthesised with Web Audio, and playback of the music loop. Off
+  until the visitor turns them on; the loop is only downloaded then.
+- `audio/loop.mp3` original 38 second synth loop, made by `tools/music.py`.
+- `tools/` Python that draws the Keeper and renders the loop (numpy, scipy, pillow).
 - `_headers` security and caching headers, read automatically by Cloudflare Pages.
 
 ## Run locally
