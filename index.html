@@ -11,7 +11,7 @@
     <link rel="canonical" href="https://anshulraj.lucidlab.app/" />
     <meta name="author" content="Anshul Raj" />
     <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#161616" media="(prefers-color-scheme: dark)" />
 
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Anshul Raj | AI Developer" />
@@ -64,11 +64,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@400..500&family=VT323&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400..700&family=VT323&display=swap"
       rel="stylesheet"
     />
-    <link rel="preload" as="image" href="images/keeper.png" />
-    <link rel="stylesheet" href="styles.css?v=7" />
+    <link rel="preload" as="image" href="images/keeper.png?v=2" />
+    <link rel="stylesheet" href="styles.css?v=8" />
 
     <script type="application/ld+json">
       {
@@ -125,10 +125,9 @@
           <ol class="intro-options" data-intro-options>
             <li><button type="button" data-go="#research"><span class="opt-key">1</span><span class="opt-label">Open the archive</span><span class="opt-hint">Research</span></button></li>
             <li><button type="button" data-go="#work"><span class="opt-key">2</span><span class="opt-label">Show me the work</span><span class="opt-hint">Projects</span></button></li>
-            <li><button type="button" data-go="#capabilities"><span class="opt-key">3</span><span class="opt-label">Teach me the craft</span><span class="opt-hint">Expertise</span></button></li>
-            <li><button type="button" data-go="#background"><span class="opt-key">4</span><span class="opt-label">Tell me the story</span><span class="opt-hint">Background</span></button></li>
-            <li><button type="button" data-go="#contact"><span class="opt-key">5</span><span class="opt-label">Send a message</span><span class="opt-hint">Contact</span></button></li>
-            <li><button type="button" data-go="#home"><span class="opt-key">6</span><span class="opt-label">I'll find my own way</span><span class="opt-hint">Enter site</span></button></li>
+            <li><button type="button" data-go="#background"><span class="opt-key">3</span><span class="opt-label">Tell me the story</span><span class="opt-hint">Background</span></button></li>
+            <li><button type="button" data-go="#contact"><span class="opt-key">4</span><span class="opt-label">Send a message</span><span class="opt-hint">Contact</span></button></li>
+            <li><button type="button" data-go="#home"><span class="opt-key">5</span><span class="opt-label">I'll find my own way</span><span class="opt-hint">Enter site</span></button></li>
           </ol>
           <p class="intro-help"><span>&uarr;&darr; choose</span><span>Enter select</span><span>Esc skip</span><button type="button" data-sound-toggle aria-keyshortcuts="m"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Music <span data-sound-label>on</span></span><kbd>M</kbd></button></p>
         </div>
@@ -139,187 +138,56 @@
 
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <header class="site-header">
-      <nav class="nav" aria-label="Primary navigation">
-        <a class="brand" href="#home" aria-label="Anshul Raj, home">
-          <span class="brand-mark">AR<span class="cursor"></span></span>
-          <span class="brand-path">~/anshul-raj</span>
-        </a>
-        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
-          <span class="sr-only">Open navigation</span><span></span><span></span>
-        </button>
-        <div class="nav-links" id="nav-links">
-          <a href="#research">Research</a><a href="#work">Projects</a>
-          <a href="#capabilities">Expertise</a><a href="#background">Background</a>
-          <a href="#contact">Contact</a>
-          <button class="nav-btn" type="button" data-open-intro>Menu</button>
-          <button class="nav-btn" type="button" data-sound-toggle>Sound: <span data-sound-label>on</span></button>
-          <button class="nav-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme">
-            <span class="theme-led" aria-hidden="true"></span><span data-theme-label>Light</span>
-          </button>
-        </div>
-      </nav>
-    </header>
+    <main class="page" id="main">
+      <header id="home">
+        <h1>Anshul Raj</h1>
+        <p>I build AI that does the work.<br />AI developer at <b>Alpha Data</b>, for government, banking and insurance teams.</p>
+      </header>
 
-    <main id="main">
-      <section class="hero section" id="home">
-        <div class="hero-main">
-          <p class="prompt rise"><span class="prompt-sign">$</span> whoami</p>
-          <h1 class="rise">
-            I build AI that<br /><em>does the work.</em><span class="cursor cursor-lg" aria-hidden="true"></span>
-          </h1>
-          <div class="hero-detail rise">
-            <p class="hero-intro">
-              AI developer at Alpha Data, leading pre-sales discovery and engineering delivery for
-              ambitious AI programmes.
-            </p>
-            <p class="hero-copy">
-              Government, banking, insurance, and enterprise teams. Agentic applications, private
-              LLM deployments, retrieval, and applied machine learning.
-            </p>
-            <div class="hero-actions">
-              <a class="button primary" href="#work">See the projects <span aria-hidden="true">&darr;</span></a>
-              <a class="text-link" href="#contact">Start a conversation</a>
-            </div>
-          </div>
+      <section id="research" aria-labelledby="research-title">
+        <h2 id="research-title">Published research</h2>
+        <a class="paper" href="https://link.springer.com/chapter/10.1007/978-981-96-1758-6_29" target="_blank" rel="noreferrer">Early Detection of Cardiovascular Diseases</a>
+        <p>Springer, 2025, with Adrian Turcanu.<br /><b>93% accuracy</b> predicting ten-year heart disease risk.</p>
+      </section>
+
+      <section id="work" aria-labelledby="work-title">
+        <h2 id="work-title">Projects</h2>
+        <ul class="rows" data-project-list>
+          <li><a href="https://github.com/Anshul261/workspace-council" target="_blank" rel="noreferrer">Workspace Council</a><span>an AI team that researches, writes and reviews</span></li>
+          <li><a href="https://github.com/Anshul261/Masters-Dissertation" target="_blank" rel="noreferrer">Fraud Detection</a><span>fraud models tested against adversarial attacks</span></li>
+          <li><a href="https://github.com/Anshul261/Agentic-AI-AGNO" target="_blank" rel="noreferrer">Agentic AI AGNO</a><span>one coordinator, many specialist agents</span></li>
+          <!-- Saved copies of the latest three; replaced from GitHub once it loads. -->
+          <li data-latest><a href="https://github.com/Anshul261/grammar_smol" target="_blank" rel="noreferrer">Grammar Smol</a><span>a small, fast grammar model</span></li>
+          <li data-latest><a href="https://github.com/Anshul261/SystemOne_Demos" target="_blank" rel="noreferrer">SystemOne Demos</a><span>use cases built on Jev models</span></li>
+          <li data-latest><a href="https://github.com/Anshul261/stock_tracker" target="_blank" rel="noreferrer">Stock Tracker</a><span>a superfast tracker on the IBKR API</span></li>
+        </ul>
+      </section>
+
+      <section id="background" aria-labelledby="background-title">
+        <h2 id="background-title">Background</h2>
+        <ul class="rows">
+          <li><b>Alpha Data</b><span>AI developer, now</span></li>
+          <li><b>Birmingham</b><span>MSc Artificial Intelligence &amp; Machine Learning</span></li>
+          <li><b>Heriot-Watt</b><span>BSc Data Science</span></li>
+        </ul>
+      </section>
+
+      <section id="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">Contact</h2>
+        <div class="links">
+          <button type="button" data-copy="anshulraj@gmail.com" aria-describedby="copy-status">anshulraj@gmail.com</button>
+          <a href="https://www.linkedin.com/in/anshul-raj-372740202/" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a href="https://github.com/Anshul261" target="_blank" rel="noreferrer">GitHub</a>
+          <span class="copy-status" id="copy-status" role="status" data-copy-status>Click the address to copy it.</span>
         </div>
       </section>
 
-      <section class="research" id="research" aria-labelledby="research-title">
-        <div class="research-inner">
-          <h2 id="research-title">Published research</h2>
-          <div class="research-grid">
-            <div class="research-paper">
-              <h3>Early Detection of Cardiovascular Diseases</h3>
-              <p>
-                A machine learning approach that flags heart disease risk in people who still seem
-                healthy, tested against other leading techniques.
-              </p>
-              <p class="research-cite">
-                Springer, Lecture Notes in Networks and Systems, vol. 1248, pp. 347&ndash;357. June 2025.
-                Written with Adrian Turcanu for the ICITA 2024 conference.
-              </p>
-              <a class="button research-button" href="https://link.springer.com/chapter/10.1007/978-981-96-1758-6_29" target="_blank" rel="noreferrer">Read the paper <span aria-hidden="true">&#8599;</span></a>
-            </div>
-            <p class="research-result">
-              <strong>93%</strong>
-              accuracy predicting ten-year coronary heart disease risk on the Framingham dataset, using
-              a stacking classifier with synthetic data.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section class="work section" id="work">
-        <header class="section-head"><h2>Featured projects</h2></header>
-
-        <div class="features">
-          <article class="window feature feature-lead">
-            <div class="window-bar"><span>workspace-council</span><span class="window-dots" aria-hidden="true"><i></i><i></i></span></div>
-            <div class="feature-body">
-              <div class="feature-copy">
-                <h3>Workspace Council</h3>
-                <p>An AI team that reads a workspace, researches the topic, writes the document, critiques it, and publishes only what is approved.</p>
-                <p class="feature-tags">Agno / MCP / AG-UI / CopilotKit</p>
-                <a class="button primary" href="https://github.com/Anshul261/workspace-council" target="_blank" rel="noreferrer">View Workspace Council <span aria-hidden="true">&#8599;</span></a>
-              </div>
-              <ol class="council" aria-label="The agents in the council">
-                <li><strong>Reader</strong>pulls workspace records</li>
-                <li><strong>Researcher</strong>searches and keeps sources</li>
-                <li><strong>Writer</strong>drafts the document</li>
-                <li><strong>Critic</strong>challenges the evidence</li>
-                <li><strong>Publisher</strong>posts the approved version</li>
-                <li><strong>Mail operator</strong>drafts, never sends</li>
-              </ol>
-            </div>
-          </article>
-          <article class="window feature">
-            <div class="window-bar"><span>Masters-Dissertation</span><span class="window-dots" aria-hidden="true"><i></i><i></i></span></div>
-            <div class="feature-body">
-              <h3>Robust ML for Financial Fraud Detection</h3>
-              <p>Four models compared on more than a million transactions from three public datasets, then attacked. Undefended models were fooled 76&ndash;93% of the time.</p>
-              <p class="feature-tags">CatBoost / Adversarial ML / Jupyter</p>
-              <a class="button" href="https://github.com/Anshul261/Masters-Dissertation" target="_blank" rel="noreferrer">View Fraud Detection <span aria-hidden="true">&#8599;</span></a>
-            </div>
-          </article>
-          <article class="window feature">
-            <div class="window-bar"><span>Agentic-AI-AGNO</span><span class="window-dots" aria-hidden="true"><i></i><i></i></span></div>
-            <div class="feature-body">
-              <h3>Agentic AI AGNO</h3>
-              <p>One coordinator over specialist agents for document search, web research, data analysis, stock insights, and invoice processing.</p>
-              <p class="feature-tags">Agno / MCP / DuckDB / REST API</p>
-              <a class="button" href="https://github.com/Anshul261/Agentic-AI-AGNO" target="_blank" rel="noreferrer">View Agentic AI AGNO <span aria-hidden="true">&#8599;</span></a>
-            </div>
-          </article>
-        </div>
-
-        <div class="more-head">
-          <h3>More projects</h3>
-          <div class="filters" role="group" aria-label="Filter projects by category" data-filters>
-            <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">All <span data-count="all">4</span></button>
-            <button class="filter" type="button" data-filter="agents" aria-pressed="false">AI &amp; Agents <span data-count="agents">3</span></button>
-            <button class="filter" type="button" data-filter="research" aria-pressed="false" hidden>ML &amp; Research <span data-count="research">0</span></button>
-            <button class="filter" type="button" data-filter="tools" aria-pressed="false">Tools <span data-count="tools">1</span></button>
-          </div>
-        </div>
-        <p class="sr-only" role="status" data-filter-status></p>
-        <div class="project-list" data-project-list>
-          <!-- Static fallback; replaced by the live GitHub list once it loads. -->
-            <a class="project-row" data-category="agents" href="https://github.com/Anshul261/agentic_rag" target="_blank" rel="noreferrer">
-              <strong>Agentic RAG</strong><span class="project-note">Retrieval becomes a choice inside the reasoning loop.</span><small>TypeScript / Retrieval / LLMs</small>
-            </a>
-            <a class="project-row" data-category="agents" href="https://github.com/Anshul261/data_agent" target="_blank" rel="noreferrer">
-              <strong>Data Agent</strong><span class="project-note">Natural language translated into structured analysis.</span><small>TypeScript / Analytics / Automation</small>
-            </a>
-            <a class="project-row" data-category="agents" href="https://github.com/Anshul261/pdf_inspector_improved" target="_blank" rel="noreferrer">
-              <strong>PDF Inspector+</strong><span class="project-note">Hybrid PDF extraction: Firecrawl pdf-inspector first, PaddleOCR-VL when the text layer fails.</span><small>Python / OCR / Document AI</small>
-            </a>
-            <a class="project-row" data-category="tools" href="https://github.com/Anshul261/stock_tracker" target="_blank" rel="noreferrer">
-              <strong>Stock Tracker</strong><span class="project-note">A superfast stock tracker built on the IBKR API.</span><small>HTML / IBKR / Realtime</small>
-            </a>
-        </div>
-        <div class="list-foot">
-          <p><span class="sync" data-sync-status>Saved list</span> <a href="https://github.com/Anshul261" target="_blank" rel="noreferrer">github.com/Anshul261</a></p>
-          <button class="button" type="button" data-show-more hidden>Show all <span data-more-count></span></button>
-        </div>
-      </section>
-
-      <section class="capabilities section" id="capabilities">
-        <header class="section-head">
-          <h2>From raw context<br />to reliable action.</h2>
-        </header>
-        <ol class="capability-grid">
-          <li class="capability"><h3>Agentic systems</h3><p>Tool-using agents, MCP servers, retrieval pipelines, and evaluation harnesses that keep outputs grounded.</p></li>
-          <li class="capability"><h3>AI solution strategy</h3><p>Pre-sales discovery, solution architecture, and translating complex requirements into credible delivery plans.</p></li>
-          <li class="capability"><h3>Machine learning</h3><p>Feature work, model training, evaluation, and error analysis across supervised and deep learning.</p></li>
-          <li class="capability"><h3>Data foundations</h3><p>Analytics, statistics, and data engineering, because model quality rarely outruns data quality.</p></li>
-        </ol>
-      </section>
-
-      <section class="background section" id="background">
-        <header class="section-head">
-          <h2>Data roots.<br />Applied AI focus.</h2>
-        </header>
-        <div class="timeline">
-          <article><span class="timeline-year">Now</span><div><h3>AI Developer</h3><strong>Alpha Data</strong><p>Leading AI pre-sales engagements and managing engineering projects for government, banking, insurance, and large enterprise organisations.</p></div></article>
-          <article><span class="timeline-year">MSc</span><div><h3>Artificial Intelligence &amp; Machine Learning</h3><strong>University of Birmingham</strong><p>Applied AI, machine-learning experimentation, and research practice.</p></div></article>
-          <article><span class="timeline-year">BSc</span><div><h3>Data Science</h3><strong>Heriot-Watt University</strong><p>Analytics, statistics, programming, and data systems.</p></div></article>
-        </div>
-      </section>
-
-      <section class="contact section" id="contact">
-        <p class="prompt"><span class="prompt-sign">$</span> echo "Have a difficult AI problem?"</p>
-        <h2>Let's make it<br /><em>work.</em><span class="cursor cursor-lg" aria-hidden="true"></span></h2>
-        <div class="contact-footer">
-          <button class="button primary" type="button" data-copy="anshulraj@gmail.com" aria-describedby="copy-status"><span class="copy-address">anshulraj@gmail.com</span><span data-copy-verb>Copy</span></button>
-          <div class="social-links"><a href="https://www.linkedin.com/in/anshul-raj-372740202/" target="_blank" rel="noreferrer">LinkedIn &#8599;</a><a href="https://github.com/Anshul261" target="_blank" rel="noreferrer">GitHub &#8599;</a></div>
-        </div>
-        <p class="copy-status" id="copy-status" role="status" data-copy-status>Copies the address to your clipboard.</p>
-      </section>
+      <footer class="links">
+        <button type="button" data-open-intro>Call the Keeper</button>
+        <button type="button" data-theme-toggle aria-label="Switch to light theme"><span data-theme-label>Light</span></button>
+      </footer>
     </main>
-
-    <footer class="footer"><p>&copy; <span data-year>2026</span> Anshul Raj</p><p>AI developer / UAE</p><a href="#home">Back to top &uarr;</a></footer>
-    <script src="sound.js?v=3" defer></script>
-    <script src="script.js?v=7" defer></script>
+    <script src="sound.js?v=4" defer></script>
+    <script src="script.js?v=8" defer></script>
   </body>
 </html>
