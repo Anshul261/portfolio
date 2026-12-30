@@ -68,7 +68,7 @@
       rel="stylesheet"
     />
     <link rel="preload" as="image" href="images/keeper.png" />
-    <link rel="stylesheet" href="styles.css?v=6" />
+    <link rel="stylesheet" href="styles.css?v=7" />
 
     <script type="application/ld+json">
       {
@@ -115,8 +115,9 @@
     <!-- Game-style intro: the Keeper offers the site's sections as a menu. -->
     <div class="intro" data-intro role="dialog" aria-modal="true" aria-labelledby="intro-name" hidden>
       <div class="intro-stage">
-        <div class="intro-figure">
+        <div class="intro-figure" data-intro-figure>
           <div class="keeper" aria-hidden="true"></div>
+          <div class="embers" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
         </div>
         <div class="intro-dialog">
           <div class="intro-name" id="intro-name">The Keeper</div>
@@ -129,7 +130,7 @@
             <li><button type="button" data-go="#contact"><span class="opt-key">5</span><span class="opt-label">Send a message</span><span class="opt-hint">Contact</span></button></li>
             <li><button type="button" data-go="#home"><span class="opt-key">6</span><span class="opt-label">I'll find my own way</span><span class="opt-hint">Enter site</span></button></li>
           </ol>
-          <p class="intro-help"><span>&uarr;&darr; choose</span><span>Enter select</span><span>Esc skip</span><button type="button" data-sound-toggle aria-keyshortcuts="m">M sound: <span data-sound-label>off</span></button></p>
+          <p class="intro-help"><span>&uarr;&darr; choose</span><span>Enter select</span><span>Esc skip</span><button type="button" data-sound-toggle aria-keyshortcuts="m"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Music <span data-sound-label>off</span></span><kbd>M</kbd></button></p>
         </div>
       </div>
     </div>
@@ -319,6 +320,6 @@
 
     <footer class="footer"><p>&copy; <span data-year>2026</span> Anshul Raj</p><p>AI developer / UAE</p><a href="#home">Back to top &uarr;</a></footer>
     <script src="sound.js?v=2" defer></script>
-    <script src="script.js?v=5" defer></script>
+    <script src="script.js?v=6" defer></script>
   </body>
 </html>

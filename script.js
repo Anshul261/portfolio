@@ -221,6 +221,8 @@ async function runBoot() {
 
 const intro = document.querySelector("[data-intro]");
 const introLine = intro?.querySelector("[data-intro-line]");
+const introFigure = intro?.querySelector("[data-intro-figure]");
+const introList = intro?.querySelector("[data-intro-options]");
 const introButtons = [...(intro?.querySelectorAll("[data-go]") || [])];
 const pageRegions = document.querySelectorAll(".site-header, main, .footer, .skip-link");
 const KEEPER_GREETING = "Welcome, traveller. These halls hold the works of Anshul Raj. Where shall I guide you?";
@@ -249,11 +251,31 @@ function typeLine(text, speed = 24) {
   }, speed);
 }
 
+// Slide the highlight and arrow to the selected row.
+function placeCursor() {
+  const row = introButtons[introIndex]?.closest("li");
+  if (!row || !introOpen) return;
+  introList.style.setProperty("--y", `${row.offsetTop}px`);
+  introList.style.setProperty("--h", `${row.offsetHeight}px`);
+}
+window.addEventListener("resize", placeCursor);
+document.fonts?.ready.then(placeCursor);
+
+// The Keeper flares when the selection moves, and more when a path is chosen.
+function flare(strength) {
+  if (prefersReducedMotion) return;
+  introFigure?.animate([{ filter: `brightness(${strength})` }, { filter: "brightness(1)" }], { duration: 420, easing: "steps(6)" });
+}
+
 function selectOption(index, focus = true) {
   const next = (index + introButtons.length) % introButtons.length;
-  if (introOpen && next !== introIndex) sound.play("move");
+  if (introOpen && next !== introIndex) {
+    sound.play("move");
+    flare(1.35);
+  }
   introIndex = next;
   introButtons.forEach((button, i) => button.classList.toggle("is-selected", i === introIndex));
+  placeCursor();
   if (focus) introButtons[introIndex]?.focus({ preventScroll: true });
 }
 
@@ -303,6 +325,7 @@ introButtons.forEach((button, i) => {
     selectOption(i, false);
     button.classList.add("is-chosen");
     sound.play("select");
+    flare(2.2);
     typeLine("As you wish...", 0);
     setTimeout(() => closeIntro(button.dataset.go), prefersReducedMotion ? 0 : 420);
   });
@@ -312,7 +335,7 @@ window.addEventListener("keydown", (event) => {
   if (!introOpen) return;
   // Ignore the keypress that skipped the boot screen.
   if (performance.now() - introOpenedAt < 300) return event.preventDefault();
-  const key = event.key;
+  const key = event.key.length === 1 ? event.key.toLowerCase() : event.key; // Caps Lock safe
   if (key === "ArrowDown" || key === "s" || key === "j") {
     event.preventDefault();
     selectOption(introIndex + 1);
@@ -329,8 +352,6 @@ window.addEventListener("keydown", (event) => {
   } else if (/^[1-9]$/.test(key) && introButtons[Number(key) - 1]) {
     event.preventDefault();
     introButtons[Number(key) - 1].click();
-  } else if (key === "m") {
-    toggleSound();
   } else if (key === "Tab") {
     // Keep focus inside the menu.
     event.preventDefault();
@@ -348,6 +369,7 @@ const soundToggles = document.querySelectorAll("[data-sound-toggle]");
 
 function paintSound() {
   document.querySelectorAll("[data-sound-label]").forEach((label) => (label.textContent = sound.isOn() ? "on" : "off"));
+  root.classList.toggle("sound-on", sound.isOn());
 }
 
 async function toggleSound() {
@@ -355,6 +377,12 @@ async function toggleSound() {
   paintSound();
   if (isOn) sound.play(introOpen ? "open" : "copy");
 }
+
+// M works everywhere on the page, not only in the menu.
+window.addEventListener("keydown", (event) => {
+  if (event.key.toLowerCase() !== "m" || event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
+  if (sound.supported && !root.classList.contains("booting")) toggleSound();
+});
 
 soundToggles.forEach((button) => {
   button.hidden = !sound.supported;
