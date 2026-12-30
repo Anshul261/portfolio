@@ -244,19 +244,24 @@ function typeLine(text, speed = 24) {
   typeTimer = setInterval(() => {
     i += 1;
     introLine.textContent = text.slice(0, i);
+    if (i % 3 === 1 && /\w/.test(text[i - 1])) sound.speak(text[i - 1]);
     if (i >= text.length) clearInterval(typeTimer);
   }, speed);
 }
 
 function selectOption(index, focus = true) {
-  introIndex = (index + introButtons.length) % introButtons.length;
+  const next = (index + introButtons.length) % introButtons.length;
+  if (introOpen && next !== introIndex) sound.play("move");
+  introIndex = next;
   introButtons.forEach((button, i) => button.classList.toggle("is-selected", i === introIndex));
   if (focus) introButtons[introIndex]?.focus({ preventScroll: true });
 }
 
 function openIntro(returning = false) {
   if (!intro || introOpen) return;
+  introIndex = 0;
   introOpen = true;
+  sound.play("open");
   introOpenedAt = performance.now();
   closeNav();
   intro.hidden = false;
@@ -295,6 +300,7 @@ introButtons.forEach((button, i) => {
     if (!introOpen) return;
     selectOption(i, false);
     button.classList.add("is-chosen");
+    sound.play("select");
     typeLine("As you wish...", 0);
     setTimeout(() => closeIntro(button.dataset.go), prefersReducedMotion ? 0 : 420);
   });
@@ -316,10 +322,13 @@ window.addEventListener("keydown", (event) => {
     introButtons[introIndex]?.click();
   } else if (key === "Escape") {
     event.preventDefault();
+    sound.play("close");
     closeIntro(null); // close in place
   } else if (/^[1-9]$/.test(key) && introButtons[Number(key) - 1]) {
     event.preventDefault();
     introButtons[Number(key) - 1].click();
+  } else if (key === "m") {
+    toggleSound();
   } else if (key === "Tab") {
     // Keep focus inside the menu.
     event.preventDefault();
@@ -328,6 +337,31 @@ window.addEventListener("keydown", (event) => {
 });
 
 document.querySelector("[data-open-intro]")?.addEventListener("click", () => openIntro(true));
+
+/* ==========================================================================
+   Sound: off by default, remembered per browser (see sound.js)
+   ========================================================================== */
+
+const soundToggles = document.querySelectorAll("[data-sound-toggle]");
+
+function paintSound() {
+  document.querySelectorAll("[data-sound-label]").forEach((label) => (label.textContent = sound.isOn() ? "on" : "off"));
+}
+
+async function toggleSound() {
+  const isOn = await sound.toggle();
+  paintSound();
+  if (isOn) sound.play(introOpen ? "open" : "copy");
+}
+
+soundToggles.forEach((button) => {
+  button.hidden = !sound.supported;
+  button.addEventListener("click", () => {
+    toggleSound();
+    if (introOpen) selectOption(introIndex); // keep the keyboard on the menu
+  });
+});
+paintSound();
 
 /* ==========================================================================
    Theme
@@ -421,6 +455,7 @@ function applyFilter() {
 filterButtons.forEach((button) => {
   button.addEventListener("click", () => {
     activeFilter = button.dataset.filter;
+    sound.play("move");
     filterButtons.forEach((item) => {
       const isActive = item === button;
       item.classList.toggle("is-active", isActive);
@@ -539,7 +574,9 @@ function reportCopy(button, ok, text) {
 copyButtons.forEach((button) => {
   button.addEventListener("click", async () => {
     const text = button.dataset.copy;
-    reportCopy(button, await copyText(text), text);
+    const ok = await copyText(text);
+    if (ok) sound.play("copy");
+    reportCopy(button, ok, text);
   });
 });
 
