@@ -257,26 +257,19 @@ img { display: block; max-width: 100%; }
 /* ==========================================================================
    Intro: the Keeper's menu (always rendered as a dark game screen)
    ========================================================================== */
-.intro { position: fixed; inset: 0; z-index: 35; display: grid; place-items: center; padding: var(--pad); overflow-y: auto; background: radial-gradient(ellipse 60% 50% at 30% 55%, rgba(0, 112, 243, .07), transparent 70%), #000000; color: #fafafa; }
+.intro { position: fixed; inset: 0; z-index: 35; display: grid; place-items: center; padding: var(--pad); overflow-y: auto; background: #000000; color: #fafafa; }
 .intro[hidden] { display: none; }
 /* Shown from first paint on load so the page never flashes before the menu opens. */
 .js.intro-pending .intro[hidden] { display: grid; }
 .intro-pending body { overflow: hidden; }
 .intro-open body { overflow: hidden; }
-.intro-stage { display: grid; grid-template-columns: minmax(200px, .9fr) minmax(300px, 1.1fr); gap: clamp(1.5rem, 5vw, 4.5rem); align-items: end; width: min(100%, 1040px); animation: intro-in .7s steps(6) both; }
+.intro-stage { display: grid; grid-template-columns: auto minmax(300px, 1fr); gap: clamp(1.25rem, 3vw, 2.5rem); align-items: center; width: min(100%, 1080px); animation: intro-in .7s steps(6) both; }
 .intro-figure { position: relative; }
-.keeper { display: block; width: 100%; height: auto; overflow: visible; }
-.intro-floor { height: 2px; margin-top: -1px; background: repeating-linear-gradient(to right, #4d4d4d 0 6px, transparent 6px 10px); }
-.px-k { fill: #000; } .px-c { fill: #171717; } .px-d { fill: #000000; } .px-r { fill: #4d4d4d; }
-.px-s { fill: #000000; } .px-h { fill: #a1a1a1; } .px-e { fill: #0070f3; filter: drop-shadow(0 0 1.5px #0070f3); }
-.px-o { fill: #0070f3; } .px-w { fill: #d3e5ff; } .px-g { fill: #0070f3; opacity: .22; }
-.keeper-body { animation: bob 2.4s steps(1) infinite; }
-.px-e { animation: eye-blink 5s steps(1) infinite; }
-.keeper-orb { animation: orb-float 1.8s steps(1) infinite; filter: drop-shadow(0 0 4px rgba(0, 112, 243, .7)); }
-.keeper-orb .px-g { animation: orb-pulse 1.8s steps(2) infinite; }
+/* Eight frames side by side, drawn at 220px; sized in multiples of that to keep the pixels crisp. */
+.keeper { width: 440px; aspect-ratio: 1; background: url("images/keeper.png") 0 0 / 800% 100% no-repeat; image-rendering: pixelated; animation: keeper 1.3s steps(8, jump-none) infinite; }
 
 .intro-dialog { position: relative; padding: 1.4rem 1.4rem 1rem; border: 2px solid #fafafa; background: #171717; box-shadow: 0 0 0 4px #000000, 0 0 0 6px #4d4d4d, 8px 8px 0 6px #000; font-family: var(--pixel); }
-.intro-dialog::before { content: ""; position: absolute; left: -14px; bottom: 34%; border: 7px solid transparent; border-right-color: #fafafa; }
+.intro-dialog::before { content: ""; position: absolute; left: -14px; bottom: 50%; border: 7px solid transparent; border-right-color: #fafafa; }
 .intro-name { position: absolute; top: -.85rem; left: 1rem; padding: 0 .5rem; background: #0070f3; color: #ffffff; font: 1.2rem/1.4 var(--pixel); letter-spacing: .08em; text-transform: uppercase; text-shadow: 0 0 8px rgba(0, 112, 243, .5); }
 .intro-line { min-height: 3.6em; margin: .4rem 0 1rem; font-size: clamp(1.35rem, 2.2vw, 1.75rem); line-height: 1.2; }
 .intro-line::after { content: ""; display: inline-block; width: .45em; height: .8em; margin-left: .15em; background: #0070f3; animation: blink 1s steps(1) infinite; vertical-align: -.05em; }
@@ -297,17 +290,15 @@ img { display: block; max-width: 100%; }
 
 @keyframes intro-in { from { opacity: 0; filter: brightness(2.5); } to { opacity: 1; filter: none; } }
 @keyframes opt-in { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: none; } }
-@keyframes bob { 50% { transform: translateY(-1px); } }
-@keyframes orb-float { 0% { transform: translateY(0); } 33% { transform: translateY(-1px); } 66% { transform: translateY(-2px); } }
-@keyframes orb-pulse { 50% { opacity: .38; } }
-@keyframes eye-blink { 0%, 93%, 97%, 100% { opacity: 1; } 94%, 96% { opacity: 0; } }
+@keyframes keeper { to { background-position: 100% 0; } }
 @keyframes nudge { 50% { transform: translateX(3px); } }
 @keyframes chosen { 0%, 40%, 80% { background: #0070f3; color: #ffffff; } 20%, 60%, 100% { background: transparent; } }
 
+@media (max-width: 1000px) { .keeper { width: 330px; } .opt-hint { display: none; } }
 @media (max-width: 700px) {
   .intro { place-items: start center; padding-top: 1.5rem; }
-  .intro-stage { grid-template-columns: 1fr; gap: 1.5rem; }
-  .intro-figure { width: min(62vw, 240px); margin: 0 auto; }
+  .intro-stage { grid-template-columns: 1fr; gap: 1rem; }
+  .keeper { width: 220px; margin: 0 auto; }
   .intro-dialog::before { left: 50%; top: -14px; bottom: auto; border-right-color: transparent; border-bottom-color: #fafafa; transform: translateX(-50%); }
   .opt-hint { display: none; }
   .intro-help > span { display: none; }
