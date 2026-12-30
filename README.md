@@ -29,13 +29,13 @@ motion skip the boot and intro and land on the page directly.
 ## Projects are pulled from GitHub
 
 `script.js` fetches public repos for `Anshul261` from the GitHub API on page load
-(cached in `sessionStorage` for 30 minutes). Projects with a `rank` in `OVERRIDES`
-are pinned first (the Springer-published dissertation is #1); the rest follow by latest
-push. Only relevant repos
-are shown:
+(cached in `sessionStorage` for 30 minutes) and lists them under "More projects", latest
+push first. The published paper and the three featured projects have their own blocks in
+`index.html`; their repos are marked `featured` in `OVERRIDES` so the list skips them.
+Only relevant repos are shown:
 
 - every repo listed in `OVERRIDES` in `script.js` (with hand-written title, note, tags,
-  category, and optional `featured` badge), and
+  category, and optional `featured` flag), and
 - **any public repo tagged with the `portfolio` topic on GitHub.** To add a new project,
   open the repo on GitHub, click the gear next to About, and add the topic `portfolio`.
   No code change or redeploy needed.
@@ -43,13 +43,13 @@ are shown:
 Stars, language, last-updated, and (for tagged repos) the description always come live
 from GitHub. Tagged repos are sorted into AI & Agents, ML & Research, or Tools by keywords.
 
-The six projects in `index.html` are the no-JS / GitHub-unreachable fallback.
+The four "More projects" rows in `index.html` are the no-JS / GitHub-unreachable fallback.
 
 ## Files
 
 - `index.html` page content, metadata, boot screen markup, static project fallback.
 - `styles.css` design tokens, both themes, layout, boot screen, responsive rules.
-- `script.js` GitHub pull, boot sequence, theme toggle, nav, filters, preview, copy.
+- `script.js` GitHub pull, boot sequence, theme toggle, nav, filters, copy.
 - `_headers` security and caching headers, read automatically by Cloudflare Pages.
 
 ## Run locally
