@@ -1,7 +1,7 @@
 const root = document.documentElement;
 const GITHUB_USER = "Anshul261";
 const CACHE_TTL = 30 * 60 * 1000; // 30 minutes
-const LIST_LIMIT = 8;
+const LATEST_COUNT = 3;
 
 /*
   Which repos appear: anything listed in OVERRIDES below, plus any public repo
@@ -10,23 +10,22 @@ const LIST_LIMIT = 8;
   Stars, language, description and last-updated always come live from GitHub.
 */
 const PORTFOLIO_TOPIC = "portfolio";
-const CACHE_VERSION = "repos:v4";
+const CACHE_VERSION = "repos:v5";
 
-/* Hand-written copy for key projects. Everything else is derived from GitHub.
-   `featured` repos have their own block in index.html, so the "More projects" list skips them. */
+/* Short copy for known repos. `fixed` repos are written into index.html, so the live rows skip them. */
 const OVERRIDES = {
-  "workspace-council": { title: "Workspace Council", note: "Research, critique, approval, and publishing in one coordinated system.", tags: "Agno / MCP / AG-UI / CopilotKit", category: "agents", featured: true },
-  "agentic-ai-agno": { title: "Agentic AI AGNO", note: "Tools become decisions, not fixed pipeline steps.", tags: "MCP / Agents / Tool use", category: "agents", featured: true },
-  agentic_rag: { title: "Agentic RAG", note: "Retrieval becomes a choice inside the reasoning loop.", tags: "TypeScript / Retrieval / LLMs", category: "agents" },
-  data_agent: { title: "Data Agent", note: "Natural language translated into structured analysis.", tags: "TypeScript / Analytics / Automation", category: "agents" },
-  "masters-dissertation": { title: "Robust ML for Financial Fraud Detection", note: "Unified model baselines tested against black-box adversarial attacks.", tags: "Jupyter / CatBoost / Adversarial ML", category: "research", featured: true },
-  pdf_inspector_improved: { title: "PDF Inspector+", note: "Hybrid PDF extraction: Firecrawl pdf-inspector first, PaddleOCR-VL when the text layer fails.", tags: "Python / OCR / Document AI", category: "agents" },
-  grammar_smol: { title: "Grammar Smol", note: "A small, fast model for grammar and sentence correction.", tags: "SLM / Fine-tuning / NLP", category: "research" },
-  systemone_demos: { title: "SystemOne Demos", note: "Use cases built on Jev / SystemOne models.", tags: "Python / LLMs / Demos", category: "agents" },
-  mail_agent: { title: "Mail Agent", note: "An agent that reads, triages, and analyses email.", tags: "Python / Agents / Email", category: "agents" },
-  mlops_demo: { title: "MLOps Demo", note: "End-to-end MLOps for traditional ML, tracked with MLflow and DVC.", tags: "Python / MLflow / DVC", category: "research" },
-  stock_tracker: { title: "Stock Tracker", note: "A superfast stock tracker built on the IBKR API.", tags: "HTML / IBKR / Realtime", category: "tools" },
-  bachelors_dissertation: { title: "Early Detection of Cardiovascular Diseases", note: "Published by Springer in 2025. ML methods for earlier detection of cardiovascular disease.", tags: "Research / Springer publication / 2025", category: "research", featured: true },
+  "workspace-council": { fixed: true },
+  "masters-dissertation": { fixed: true },
+  "agentic-ai-agno": { fixed: true },
+  bachelors_dissertation: { fixed: true },
+  agentic_rag: { title: "Agentic RAG", note: "retrieval as a reasoning choice" },
+  data_agent: { title: "Data Agent", note: "plain questions into analysis" },
+  pdf_inspector_improved: { title: "PDF Inspector+", note: "PDF extraction with an OCR fallback" },
+  grammar_smol: { title: "Grammar Smol", note: "a small, fast grammar model" },
+  systemone_demos: { title: "SystemOne Demos", note: "use cases built on Jev models" },
+  mail_agent: { title: "Mail Agent", note: "reads, triages and analyses email" },
+  mlops_demo: { title: "MLOps Demo", note: "end-to-end MLOps with MLflow and DVC" },
+  stock_tracker: { title: "Stock Tracker", note: "a superfast tracker on the IBKR API" },
 };
 
 const storage = {
@@ -65,33 +64,13 @@ function humanise(name) {
     .join(" ");
 }
 
-function categorise(repo) {
-  const text = `${repo.name} ${repo.description || ""} ${(repo.topics || []).join(" ")}`.toLowerCase();
-  if (/dissertation|classif|predict|forecast|price|sales|housing|traffic|historical|fine.?tun|mlops|research|dashboard/.test(text)) return "research";
-  if (/agent|rag|mcp|llm|\bai\b|ai_|council|assist|search|model|grammar|hermes|bonsai|systemone/.test(text)) return "agents";
-  return "tools";
-}
-
-function timeAgo(iso) {
-  if (!iso) return "—";
-  const days = Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 86400000));
-  if (days < 1) return "today";
-  if (days < 30) return `${days}d ago`;
-  if (days < 365) return `${Math.floor(days / 30)}mo ago`;
-  return `${Math.floor(days / 365)}y ago`;
-}
-
 function toProject(repo) {
   const o = OVERRIDES[repo.name.toLowerCase()] || {};
-  const category = o.category || categorise(repo);
-  const lang = repo.language === "Jupyter Notebook" ? "Jupyter" : repo.language || "—";
   return {
     url: repo.html_url,
     title: o.title || humanise(repo.name),
-    note: o.note || repo.description || "Work in progress. Read the source on GitHub.",
-    tags: o.tags || [lang, ...(repo.topics || []).filter((t) => t !== PORTFOLIO_TOPIC).slice(0, 2)].filter((t) => t && t !== "—").join(" / ") || "Repository",
-    category,
-    featured: Boolean(o.featured),
+    note: o.note || repo.description || "work in progress",
+    fixed: Boolean(o.fixed),
     pushed: repo.pushed_at,
   };
 }
@@ -224,7 +203,7 @@ const introLine = intro?.querySelector("[data-intro-line]");
 const introFigure = intro?.querySelector("[data-intro-figure]");
 const introList = intro?.querySelector("[data-intro-options]");
 const introButtons = [...(intro?.querySelectorAll("[data-go]") || [])];
-const pageRegions = document.querySelectorAll(".site-header, main, .footer, .skip-link");
+const pageRegions = document.querySelectorAll("main, .skip-link");
 const KEEPER_GREETING = "Welcome, traveller. These halls hold the works of Anshul Raj. Where shall I guide you?";
 const KEEPER_RETURN = "Back again? Choose your path.";
 let introOpen = false;
@@ -283,10 +262,9 @@ function openIntro(returning = false) {
   if (!intro || introOpen) return;
   introIndex = 0;
   introOpen = true;
+  sound.setActive(true);
   sound.play("open");
-  sound.setMusicLevel(0.5);
   introOpenedAt = performance.now();
-  closeNav();
   intro.hidden = false;
   root.classList.remove("intro-pending");
   intro.classList.remove("is-off", "is-ready");
@@ -298,11 +276,25 @@ function openIntro(returning = false) {
   selectOption(0);
 }
 
+// Bring the chosen section into view and dim the rest for a moment.
+let guideTimer;
+function guideTo(section) {
+  const page = section?.parentElement;
+  if (!page) return;
+  section.scrollIntoView({ block: "center", behavior: prefersReducedMotion ? "auto" : "smooth" });
+  if (section.id === "home") return;
+  page.querySelector(".is-guided")?.classList.remove("is-guided");
+  section.classList.add("is-guided");
+  page.classList.add("is-guiding");
+  clearTimeout(guideTimer);
+  guideTimer = setTimeout(() => page.classList.remove("is-guiding"), 2600);
+}
+
 function closeIntro(target) {
   if (!intro || !introOpen) return;
   introOpen = false;
   clearInterval(typeTimer);
-  sound.setMusicLevel(0.2); // background level while reading
+  sound.setActive(false); // the page itself is silent
   intro.classList.add("is-off");
   setTimeout(() => {
     intro.hidden = true;
@@ -310,10 +302,7 @@ function closeIntro(target) {
     root.classList.remove("intro-open");
     pageRegions.forEach((el) => (el.inert = false));
     introButtons.forEach((b) => b.classList.remove("is-chosen"));
-    if (!target) return;
-    const section = document.querySelector(target);
-    if (section && target !== "#home") section.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
-    else window.scrollTo({ top: 0 });
+    if (target) guideTo(document.querySelector(target));
   }, prefersReducedMotion ? 0 : 480);
 }
 
@@ -375,13 +364,12 @@ function paintSound() {
 async function toggleSound() {
   const isOn = await sound.toggle();
   paintSound();
-  if (isOn) sound.play(introOpen ? "open" : "copy");
+  if (isOn) sound.play("open");
 }
 
-// M works everywhere on the page, not only in the menu.
 window.addEventListener("keydown", (event) => {
   if (event.key.toLowerCase() !== "m" || event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
-  if (sound.supported && !root.classList.contains("booting")) toggleSound();
+  if (sound.supported && introOpen) toggleSound();
 });
 
 sound.onChange = paintSound;
@@ -390,7 +378,7 @@ soundToggles.forEach((button) => {
   button.hidden = !sound.supported;
   button.addEventListener("click", () => {
     toggleSound();
-    if (introOpen) selectOption(introIndex); // keep the keyboard on the menu
+    selectOption(introIndex); // keep the keyboard on the menu
   });
 });
 paintSound();
@@ -417,137 +405,33 @@ themeToggle?.addEventListener("click", () => {
 });
 
 /* ==========================================================================
-   Navigation
-   ========================================================================== */
-
-const navToggle = document.querySelector(".nav-toggle");
-const navLinks = document.querySelector(".nav-links");
-const sectionLinks = document.querySelectorAll(".nav-links a[href^='#']");
-
-function closeNav() {
-  navLinks?.classList.remove("is-open");
-  document.body.classList.remove("nav-open");
-  navToggle?.setAttribute("aria-expanded", "false");
-}
-
-navToggle?.addEventListener("click", () => {
-  const isOpen = navLinks?.classList.toggle("is-open");
-  document.body.classList.toggle("nav-open", isOpen);
-  navToggle.setAttribute("aria-expanded", String(isOpen));
-});
-
-sectionLinks.forEach((link) => link.addEventListener("click", closeNav));
-
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && navLinks?.classList.contains("is-open")) {
-    closeNav();
-    navToggle?.focus();
-  }
-});
-
-document.addEventListener("click", (event) => {
-  if (!navLinks?.classList.contains("is-open")) return;
-  if (navLinks.contains(event.target) || navToggle?.contains(event.target)) return;
-  closeNav();
-});
-
-/* ==========================================================================
-   Projects: render and filter
+   Projects: refresh the latest rows from GitHub
    ========================================================================== */
 
 const list = document.querySelector("[data-project-list]");
-const filterButtons = document.querySelectorAll("[data-filter]");
-const filterStatus = document.querySelector("[data-filter-status]");
-const showMore = document.querySelector("[data-show-more]");
-const moreCount = document.querySelector("[data-more-count]");
-const syncStatus = document.querySelector("[data-sync-status]");
-
-let activeFilter = "all";
-let expanded = false;
-
-const rows = () => [...(list?.querySelectorAll(".project-row") || [])];
-
-function applyFilter() {
-  const all = rows();
-  const matching = all.filter((row) => activeFilter === "all" || row.dataset.category === activeFilter);
-  const limited = !expanded && matching.length > LIST_LIMIT + 2;
-
-  all.forEach((row) => row.classList.add("is-hidden"));
-  matching.forEach((row, i) => row.classList.toggle("is-hidden", limited && i >= LIST_LIMIT));
-
-  if (showMore) {
-    showMore.hidden = !limited;
-    if (moreCount) moreCount.textContent = `(${matching.length})`;
-  }
-
-  const shown = matching.filter((row) => !row.classList.contains("is-hidden")).length;
-  if (filterStatus) filterStatus.textContent = `Showing ${shown} of ${matching.length} ${matching.length === 1 ? "project" : "projects"}.`;
-}
-
-filterButtons.forEach((button) => {
-  button.addEventListener("click", () => {
-    activeFilter = button.dataset.filter;
-    sound.play("move");
-    filterButtons.forEach((item) => {
-      const isActive = item === button;
-      item.classList.toggle("is-active", isActive);
-      item.setAttribute("aria-pressed", String(isActive));
-    });
-    applyFilter();
-  });
-});
-
-showMore?.addEventListener("click", () => {
-  expanded = true;
-  applyFilter();
-});
 
 function buildRow(project) {
-  const a = document.createElement("a");
-  a.className = "project-row stepin";
-  a.href = project.url;
-  a.target = "_blank";
-  a.rel = "noreferrer";
-  a.dataset.category = project.category;
-
-  const title = document.createElement("strong");
-  title.textContent = project.title;
+  const row = document.createElement("li");
+  row.dataset.latest = "";
+  const link = document.createElement("a");
+  link.href = project.url;
+  link.target = "_blank";
+  link.rel = "noreferrer";
+  link.textContent = project.title;
   const note = document.createElement("span");
-  note.className = "project-note";
   note.textContent = project.note;
-  const meta = document.createElement("small");
-  meta.textContent = `${project.tags} · updated ${timeAgo(project.pushed)}`;
-
-  a.append(title, note, meta);
-  return a;
+  row.append(link, note);
+  return row;
 }
 
-function renderProjects(repos) {
-  const projects = repos.filter((p) => !p.featured);
-  if (!list || !projects.length) return;
-
-  const counts = { all: projects.length, agents: 0, research: 0, tools: 0 };
-  projects.forEach((p) => (counts[p.category] += 1));
-  filterButtons.forEach((btn) => {
-    const key = btn.dataset.filter;
-    const slot = btn.querySelector("[data-count]");
-    if (slot) slot.textContent = String(counts[key] || 0);
-    btn.hidden = key !== "all" && !counts[key];
-  });
-
-  list.replaceChildren(...projects.map(buildRow));
-  observeSteps(rows());
-  if (syncStatus) {
-    syncStatus.textContent = "Live from GitHub";
-    syncStatus.classList.add("is-live");
-  }
-
-  applyFilter();
-}
-
-reposPromise.then(renderProjects).catch(() => {
-  if (syncStatus) syncStatus.textContent = "GitHub unreachable, showing saved list";
-});
+reposPromise
+  .then((repos) => {
+    const latest = repos.filter((p) => !p.fixed).slice(0, LATEST_COUNT);
+    if (!latest.length) return;
+    list.querySelectorAll("[data-latest]").forEach((row) => row.remove());
+    list.append(...latest.map(buildRow));
+  })
+  .catch((error) => console.warn("GitHub unreachable, showing the saved projects.", error));
 
 /* ==========================================================================
    Copy to clipboard
@@ -588,17 +472,12 @@ async function copyText(text) {
   return legacyCopy(text);
 }
 
-function reportCopy(button, ok, text) {
-  const verb = button.querySelector("[data-copy-verb]");
-  if (verb) verb.textContent = ok ? "Copied" : "Select";
-  button.classList.toggle("is-copied", ok);
+function reportCopy(ok, text) {
   if (copyStatus) {
     copyStatus.textContent = ok ? `Copied ${text} to your clipboard.` : `Could not reach the clipboard. Select and copy ${text} manually.`;
   }
   clearTimeout(copyResetTimer);
   copyResetTimer = setTimeout(() => {
-    if (verb) verb.textContent = "Copy";
-    button.classList.remove("is-copied");
     if (copyStatus) copyStatus.textContent = copyStatusIdle;
   }, 2600);
 }
@@ -607,56 +486,9 @@ copyButtons.forEach((button) => {
   button.addEventListener("click", async () => {
     const text = button.dataset.copy;
     const ok = await copyText(text);
-    if (ok) sound.play("copy");
-    reportCopy(button, ok, text);
+    reportCopy(ok, text);
   });
 });
-
-/* ==========================================================================
-   Footer year, staggered rows, active nav
-   ========================================================================== */
-
-const yearSlot = document.querySelector("[data-year]");
-if (yearSlot) yearSlot.textContent = String(new Date().getFullYear());
-
-const stepObserver =
-  "IntersectionObserver" in window
-    ? new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            const index = Number(entry.target.dataset.step || 0);
-            entry.target.style.animationDelay = `${(index % LIST_LIMIT) * 45}ms`;
-            entry.target.classList.add("is-visible");
-            stepObserver.unobserve(entry.target);
-          });
-        },
-        { threshold: 0.1 }
-      )
-    : null;
-
-function observeSteps(items) {
-  items.forEach((item, index) => {
-    item.dataset.step = String(index);
-    if (stepObserver) stepObserver.observe(item);
-    else item.classList.add("is-visible");
-  });
-}
-
-if ("IntersectionObserver" in window) {
-  const sectionObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        sectionLinks.forEach((link) => {
-          link.classList.toggle("active", link.getAttribute("href") === `#${entry.target.id}`);
-        });
-      });
-    },
-    { rootMargin: "-30% 0px -60% 0px" }
-  );
-  document.querySelectorAll("main section[id]").forEach((section) => sectionObserver.observe(section));
-}
 
 // Start last, once every handler above is defined.
 runBoot();
