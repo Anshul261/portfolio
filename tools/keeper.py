@@ -20,14 +20,14 @@ def body(p):
     torso=su(torso,ell(p,(.02,2.6,0),(.66,.42,.48)),.2)
     d=torso
     # legs: bent knee left, long leg right
-    ll=su(c(p,(-.36,2.7,.05),(-1.02,1.62,.5),.45,.31),c(p,(-1.02,1.62,.5),(-1.36,.36,.05),.31,.18),.1)
-    ll=su(ll,c(p,(-1.36,.2,.1),(-1.62,.06,.7),.2,.15),.1)
-    lr=su(c(p,(.36,2.7,.05),(1.12,1.64,.5),.45,.31),c(p,(1.12,1.64,.5),(1.66,.36,.05),.31,.18),.1)
-    lr=su(lr,c(p,(1.66,.2,.1),(1.98,.06,.68),.2,.15),.1)
+    ll=su(c(p,(-.32,2.7,.0),(-.47,1.62,.16),.42,.30),c(p,(-.47,1.62,.16),(-.52,.34,.0),.30,.18),.1)
+    ll=su(ll,c(p,(-.52,.2,.05),(-.66,.06,.62),.2,.15),.1)
+    lr=su(c(p,(.32,2.7,.0),(.47,1.62,.16),.42,.30),c(p,(.47,1.62,.16),(.52,.34,.0),.30,.18),.1)
+    lr=su(lr,c(p,(.52,.2,.05),(.66,.06,.62),.2,.15),.1)
     d=np.minimum(d,np.minimum(ll,lr))
     # arms
-    al=su(c(p,(-1.1,4.5,0),(-1.95,3.55,.45),.27,.2),c(p,(-1.95,3.55,.45),(-1.62,4.12,.8),.26,.15),.06)
-    al=su(al,ell(p,(-1.56,4.24,.84),(.2,.22,.2)),.05)
+    al=su(c(p,(-1.1,4.5,0),(-1.72,3.45,.3),.27,.2),c(p,(-1.72,3.45,.3),(-1.9,4.02,.72),.26,.15),.06)
+    al=su(al,ell(p,(-1.93,4.16,.78),(.2,.22,.2)),.05)
     ar=su(c(p,(1.1,4.5,0),(2.1,4.12,.35),.27,.2),c(p,(2.1,4.12,.35),(2.4,5.1,.5),.26,.14),.06)
     ar=su(ar,ell(p,(2.42,5.28,.5),(.19,.2,.13)),.06)
     d=np.minimum(d,np.minimum(al,ar))
@@ -44,11 +44,10 @@ def plates(p):
     for k in range(4): d=np.minimum(d,ell(p,(0,3.98-.27*k,-.02),(.74-.055*k,.2,.53-.02*k)))
     d=np.minimum(d,ell(p,(0,2.86,.05),(.66,.15,.52)))            # belt
     d=np.minimum(d,ell(p,(0,2.86,.52),(.2,.21,.14)))             # buckle
-    d=np.minimum(d,su(ell(p,(-1.04,1.68,.72),(.30,.36,.24)),c(p,(-1.04,1.9,.78),(-1.08,2.2,.86),.11,.015),.1))
-    d=np.minimum(d,su(ell(p,(1.14,1.70,.72),(.30,.36,.24)),c(p,(1.14,1.92,.78),(1.18,2.22,.86),.11,.015),.1))
-    d=np.minimum(d,c(p,(-1.08,1.40,.52),(-1.33,.52,.14),.27,.19)) # greaves
-    d=np.minimum(d,c(p,(1.21,1.42,.52),(1.61,.52,.14),.27,.19))
-    d=np.minimum(d,c(p,(-1.90,3.66,.55),(-1.68,4.0,.78),.29,.2)) # bracers
+    for k in(-1,1): # knees and greaves
+        d=np.minimum(d,su(ell(p,(k*.48,1.66,.36),(.28,.34,.22)),c(p,(k*.48,1.86,.42),(k*.5,2.14,.5),.11,.015),.1))
+        d=np.minimum(d,c(p,(k*.49,1.38,.16),(k*.52,.52,.05),.27,.19))
+    d=np.minimum(d,c(p,(-1.75,3.55,.4),(-1.88,3.9,.66),.29,.2)) # bracers
     d=np.minimum(d,c(p,(2.16,4.3,.42),(2.36,4.92,.52),.28,.18))
     return d
 def hood(p):
@@ -57,14 +56,14 @@ def hood(p):
     d=su(d,cap(p,(-.55,4.92,.12),(0,4.72,.32),.2,.2),.25);d=su(d,cap(p,(.55,4.92,.12),(0,4.72,.32),.2,.2),.25)
     d=d+.018*np.sin(p[...,0]*26+4*p[...,1])*(p[...,1]<5.2)
     return np.maximum(d,-ell(p,(-.02,5.42,.62),(.33,.52,.52)))
-SA=np.array((-3.02,7.05,.55)); SB=np.array((.55,.35,1.15))
+SA=np.array((-1.97,7.45,.85)); SB=np.array((-1.97,.12,.85))
 def spear(p):
     u=(SB-SA)/np.linalg.norm(SB-SA)
     d=cap(p,SA+u*1.3,SB,.06,.05)
     d=np.minimum(d,cap(p,SA+u*.62,SA+u*1.35,.2,.09))
     d=np.minimum(d,cap(p,SA,SA+u*.66,.015,.17))
     for t in (1.4,1.62,4.55,4.75): d=np.minimum(d,ell(p,SA+u*t,(.115,.115,.115)))
-    n=np.array((u[1],-u[0],0))
+    n=np.array((u[1],-u[0],0.))
     for s in(1,-1): d=np.minimum(d,cap(p,SA+u*1.2,SA+u*.72+n*s*.42,.1,.012))
     return d
 OBJ=[body,hood,spear,plates]
@@ -110,10 +109,10 @@ def frame(f,base=[None]):
         ang=np.radians(-62+44*rng.random()+16*(1-t));L=2.5+1.15*rng.random()
         tube(buf,flow(rng,ph,st,ang,L,.75+.35*rng.random(),.26),.36,.015,-.75-.35*rng.random(),4)
     for k in range(15): # tattered robe over the hips
-        tube(buf,flow(rng,ph,(-.56+k*.08,2.78),np.radians(-116+k*4.2),1.5+.75*rng.random(),.35,.16),.17,.012,.42+.14*rng.random(),4)
+        tube(buf,flow(rng,ph,(-.6+k*.086,2.78),np.radians(-101+k*1.6),1.75+.75*rng.random(),.14,.13),.17,.012,.42+.14*rng.random(),4)
     for sx in(-1,1): # shredded sleeves
         for k in range(6):
-            s0=(-1.95+.12*k,3.5) if sx<0 else (1.6+.16*k,4.1)
+            s0=(-1.85+.1*k,3.4) if sx<0 else (1.6+.16*k,4.1)
             tube(buf,flow(rng,ph,s0,np.radians(-88+rng.uniform(-8,14)),.5+.45*rng.random(),.35,.2,9),.1,.01,.2,4)
     for k in range(34): # hair, wind from the left
         side=1 if k%4 else -1
