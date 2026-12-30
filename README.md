@@ -27,7 +27,7 @@ Once per browser session:
 The menu can be reopened any time from **Menu** in the nav. Visitors who prefer reduced
 motion skip the boot and intro and land on the page directly.
 
-**Sound** is off by default. **Sound** in the nav, or **M** in the menu, turns it on, and the
+**Sound** is off by default. **Sound** in the nav, or the **M** key anywhere, turns it on, and the
 choice is remembered in that browser.
 
 ## Projects are pulled from GitHub
