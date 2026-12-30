@@ -287,6 +287,7 @@ img { display: block; max-width: 100%; }
 .opt-hint { color: #a1a1a1; font: var(--small) var(--mono); }
 .intro-options button.is-selected .opt-hint { color: #d3e5ff; }
 .intro-help { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; margin: .9rem 0 0; color: #a1a1a1; font: var(--small) var(--mono); }
+.intro-help button { margin: -.6rem 0 -.6rem auto; padding: .6rem 0; border: 0; background: none; color: #d3e5ff; font: inherit; cursor: pointer; }
 .intro.is-off { animation: crt-off .5s cubic-bezier(.7, 0, .3, 1) forwards; pointer-events: none; }
 
 @keyframes intro-in { from { opacity: 0; filter: brightness(2.5); } to { opacity: 1; filter: none; } }
