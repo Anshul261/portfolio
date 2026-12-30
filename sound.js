@@ -56,6 +56,7 @@
   // True while the boot screen or the Keeper is showing; the page itself is silent.
   let active = document.documentElement.classList.contains("intro-pending");
   let sleepTimer;
+  let queued;
 
   // The file has a quarter second of extra loop at each end, so looping inside it hides MP3 padding.
   const LOOP_START = 0.2;
@@ -90,23 +91,24 @@
   function setActive(next) {
     active = next;
     clearTimeout(sleepTimer);
+    // Only create the audio if the visitor has already pressed something.
+    if (active && navigator.userActivation?.hasBeenActive) unlock();
     if (!ctx) return;
     fadeMusic(active ? MUSIC_LEVEL : 0);
-    if (active) unlock();
-    else sleepTimer = setTimeout(() => ctx.suspend(), 1300);
+    if (!active) sleepTimer = setTimeout(() => ctx.suspend(), 1300);
   }
 
   // Browsers only start audio from a click, tap or key press.
   let starting;
   function unlock() {
-    if (!on || !active || ctx?.state === "running") return starting;
+    if (!on || !active) return;
     if (!ctx) {
       ctx = new AudioContext();
       ctx.onstatechange = () => window.sound.onChange?.();
       out = createOutput(ctx);
       startMusic();
     }
-    starting = ctx.resume();
+    starting = ctx.resume().catch((error) => console.warn("Audio could not start.", error));
     return starting;
   }
   // The switch and the M key handle themselves in toggle(), so a first press starts the music.
@@ -131,8 +133,16 @@
     isOn: () => on,
     isPlaying: ready,
     play(name) {
-      // The first press may still be waking the audio up, so wait for it.
-      if (on && ctx) starting.then(() => ready() && schedule(ctx, out, ctx.currentTime, name));
+      if (ready()) return schedule(ctx, out, ctx.currentTime, name);
+      if (!on || !ctx) return;
+      // Audio is still waking up: keep only the latest sound, so they never pile up.
+      const waiting = Boolean(queued);
+      queued = name;
+      if (waiting) return;
+      starting.then(() => {
+        if (ready()) schedule(ctx, out, ctx.currentTime, queued);
+        queued = null;
+      });
     },
     speak(char) {
       if (ready()) scheduleVoice(ctx, out, ctx.currentTime, char);

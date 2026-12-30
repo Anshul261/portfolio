@@ -1,4 +1,6 @@
 const root = document.documentElement;
+// If sound.js did not load, carry on in silence.
+const sound = window.sound || { supported: false, isOn: () => false, isPlaying: () => false, play() {}, speak() {}, setActive() {} };
 const GITHUB_USER = "Anshul261";
 const CACHE_TTL = 30 * 60 * 1000; // 30 minutes
 const LATEST_COUNT = 3;
@@ -116,13 +118,17 @@ let bootDone = false;
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
-function finishBoot() {
+function finishBoot(event) {
   if (bootDone) return;
+  // Keep Enter or Space from also pressing the menu option that gets focus.
+  if (event?.key === "Enter" || event?.key === " ") event.preventDefault();
   bootDone = true;
   storage.set("sessionStorage", "booted", "1");
   window.removeEventListener("keydown", finishBoot);
   bootEl?.removeEventListener("click", finishBoot);
-  bootEl?.removeEventListener("touchstart", finishBoot);
+
+  // The failsafe already uncovered the page, so do not cover it again.
+  if (root.classList.contains("intro-missed")) return;
 
   if (!bootEl || !root.classList.contains("booting")) {
     root.classList.remove("booting");
@@ -166,7 +172,6 @@ async function runBoot() {
 
   window.addEventListener("keydown", finishBoot);
   bootEl.addEventListener("click", finishBoot);
-  bootEl.addEventListener("touchstart", finishBoot, { passive: true });
 
   const steps = [
     () => logLine("Booting anshul-raj.portfolio", "dim"),
@@ -321,7 +326,7 @@ introButtons.forEach((button, i) => {
 });
 
 window.addEventListener("keydown", (event) => {
-  if (!introOpen) return;
+  if (!introOpen || event.ctrlKey || event.metaKey || event.altKey) return;
   // Ignore the keypress that skipped the boot screen.
   if (performance.now() - introOpenedAt < 300) return event.preventDefault();
   const key = event.key.length === 1 ? event.key.toLowerCase() : event.key; // Caps Lock safe
@@ -357,7 +362,7 @@ document.querySelector("[data-open-intro]")?.addEventListener("click", () => ope
 const soundToggles = document.querySelectorAll("[data-sound-toggle]");
 
 function paintSound() {
-  document.querySelectorAll("[data-sound-label]").forEach((label) => (label.textContent = sound.isOn() ? "on" : "off"));
+  document.querySelectorAll("[data-sound-label]").forEach((label) => (label.textContent = !sound.isOn() ? "Music off" : sound.isPlaying() ? "Music on" : "Start music"));
   root.classList.toggle("sound-on", sound.isPlaying()); // bars move only while it is audible
 }
 

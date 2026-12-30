@@ -15,9 +15,9 @@ at the top of `styles.css`.
 
 Once per browser session:
 
-1. **Boot screen** — BIOS-style log that reports the live GitHub project count.
+1. **Boot screen**: BIOS-style log that reports the live GitHub project count.
    Any key or click skips it.
-2. **The Keeper** — a hooded pixel-art warrior before an eclipse (`images/keeper.png`, eight
+2. **The Keeper**: a hooded pixel-art warrior before an eclipse (`images/keeper.png`, eight
    220px frames) offers the site's sections as a menu. Arrow keys / W·S / J·K to choose, Enter or
    1–5 to select, Esc to close. Choosing an option lights up that section.
 
