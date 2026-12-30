@@ -67,7 +67,7 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=VT323&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=3" />
+    <link rel="stylesheet" href="styles.css?v=4" />
 
     <script type="application/ld+json">
       {
@@ -122,9 +122,9 @@
           <div class="intro-name" id="intro-name">The Keeper</div>
           <p class="intro-line" data-intro-line aria-live="polite"></p>
           <ol class="intro-options" data-intro-options>
-            <li><button type="button" data-go="#work"><span class="opt-key">1</span><span class="opt-label">Show me the work</span><span class="opt-hint">Projects</span></button></li>
-            <li><button type="button" data-go="#capabilities"><span class="opt-key">2</span><span class="opt-label">Teach me the craft</span><span class="opt-hint">Expertise</span></button></li>
-            <li><button type="button" data-go="#research"><span class="opt-key">3</span><span class="opt-label">Open the archive</span><span class="opt-hint">Research</span></button></li>
+            <li><button type="button" data-go="#research"><span class="opt-key">1</span><span class="opt-label">Open the archive</span><span class="opt-hint">Research</span></button></li>
+            <li><button type="button" data-go="#work"><span class="opt-key">2</span><span class="opt-label">Show me the work</span><span class="opt-hint">Projects</span></button></li>
+            <li><button type="button" data-go="#capabilities"><span class="opt-key">3</span><span class="opt-label">Teach me the craft</span><span class="opt-hint">Expertise</span></button></li>
             <li><button type="button" data-go="#background"><span class="opt-key">4</span><span class="opt-label">Tell me the story</span><span class="opt-hint">Background</span></button></li>
             <li><button type="button" data-go="#contact"><span class="opt-key">5</span><span class="opt-label">Send a message</span><span class="opt-hint">Contact</span></button></li>
             <li><button type="button" data-go="#home"><span class="opt-key">6</span><span class="opt-label">I'll find my own way</span><span class="opt-hint">Enter site</span></button></li>
@@ -148,10 +148,11 @@
           <span class="sr-only">Open navigation</span><span></span><span></span>
         </button>
         <div class="nav-links" id="nav-links">
-          <a href="#work">Work</a><a href="#capabilities">Expertise</a>
-          <a href="#background">Background</a><a href="#contact">Contact</a>
+          <a href="#research">Research</a><a href="#work">Projects</a>
+          <a href="#capabilities">Expertise</a><a href="#background">Background</a>
+          <a href="#contact">Contact</a>
           <button class="nav-btn" type="button" data-open-intro>Menu</button>
-          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme">
+          <button class="nav-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme">
             <span class="theme-led" aria-hidden="true"></span><span data-theme-label>Light</span>
           </button>
         </div>
@@ -175,111 +176,126 @@
               LLM deployments, retrieval, and applied machine learning.
             </p>
             <div class="hero-actions">
-              <a class="button primary" href="#work">Explore work <span aria-hidden="true">&darr;</span></a>
+              <a class="button primary" href="#work">See the projects <span aria-hidden="true">&darr;</span></a>
               <a class="text-link" href="#contact">Start a conversation</a>
             </div>
           </div>
         </div>
-        <dl class="hero-proof" aria-label="Portfolio summary">
-          <div><dt>Projects</dt><dd data-repo-count>20+</dd></div>
-          <div><dt>Publication</dt><dd>01</dd></div>
-          <div><dt>Degrees</dt><dd>02</dd></div>
-          <div><dt>Focus</dt><dd>Agents</dd></div>
-        </dl>
+      </section>
+
+      <section class="research" id="research" aria-labelledby="research-title">
+        <div class="research-inner">
+          <h2 id="research-title">Published research</h2>
+          <div class="research-grid">
+            <div class="research-paper">
+              <h3>Early Detection of Cardiovascular Diseases</h3>
+              <p>
+                A machine learning approach that flags heart disease risk in people who still seem
+                healthy, tested against other leading techniques.
+              </p>
+              <p class="research-cite">
+                Springer, Lecture Notes in Networks and Systems, vol. 1248, pp. 347&ndash;357. June 2025.
+                Written with Adrian Turcanu for the ICITA 2024 conference.
+              </p>
+              <a class="button research-button" href="https://link.springer.com/chapter/10.1007/978-981-96-1758-6_29" target="_blank" rel="noreferrer">Read the paper <span aria-hidden="true">&#8599;</span></a>
+            </div>
+            <p class="research-result">
+              <strong>93%</strong>
+              accuracy predicting ten-year coronary heart disease risk on the Framingham dataset, using
+              a stacking classifier with synthetic data.
+            </p>
+          </div>
+        </div>
       </section>
 
       <section class="work section" id="work">
-        <header class="section-head">
-          <span class="eyebrow">01 / Selected work</span>
-          <h2>Systems, experiments,<br />and research.</h2>
-          <p>
-            Pulled live from
-            <a href="https://github.com/Anshul261" target="_blank" rel="noreferrer">github.com/Anshul261</a>,
-            pinned work first, then latest activity. <span class="sync" data-sync-status>Static list</span>
-          </p>
-        </header>
+        <header class="section-head"><h2>Featured projects</h2></header>
 
-        <div class="filters" role="group" aria-label="Filter projects by category" data-filters>
-          <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">All <span data-count="all">06</span></button>
-          <button class="filter" type="button" data-filter="agents" aria-pressed="false">AI &amp; Agents <span data-count="agents">04</span></button>
-          <button class="filter" type="button" data-filter="research" aria-pressed="false">ML &amp; Research <span data-count="research">02</span></button>
-          <button class="filter" type="button" data-filter="tools" aria-pressed="false" hidden>Tools <span data-count="tools">00</span></button>
-        </div>
-        <p class="sr-only" role="status" data-filter-status></p>
-
-        <div class="project-stage">
-          <aside class="window project-preview" aria-live="polite">
-            <div class="window-bar"><span data-preview-file>Bachelors_Dissertation</span><span class="window-dots" aria-hidden="true"><i></i><i></i></span></div>
-            <div class="preview-body">
-              <div class="preview-top">
-                <span class="preview-number" data-preview-number>01</span>
-                <span class="eyebrow" data-preview-type>Published research</span>
+        <div class="features">
+          <article class="window feature feature-lead">
+            <div class="window-bar"><span>workspace-council</span><span class="window-dots" aria-hidden="true"><i></i><i></i></span></div>
+            <div class="feature-body">
+              <div class="feature-copy">
+                <h3>Workspace Council</h3>
+                <p>An AI team that reads a workspace, researches the topic, writes the document, critiques it, and publishes only what is approved.</p>
+                <p class="feature-tags">Agno / MCP / AG-UI / CopilotKit</p>
+                <a class="button primary" href="https://github.com/Anshul261/workspace-council" target="_blank" rel="noreferrer">View Workspace Council <span aria-hidden="true">&#8599;</span></a>
               </div>
-              <h3 data-preview-title>Early Detection of Cardiovascular Diseases</h3>
-              <p data-preview-note>Published by Springer in 2025. ML methods for earlier detection of cardiovascular disease.</p>
-              <dl class="preview-meta">
-                <div><dt>lang</dt><dd data-preview-lang>Jupyter</dd></div>
-                <div><dt>stars</dt><dd data-preview-stars>0</dd></div>
-                <div><dt>updated</dt><dd data-preview-updated>&mdash;</dd></div>
-              </dl>
+              <ol class="council" aria-label="The agents in the council">
+                <li><strong>Reader</strong>pulls workspace records</li>
+                <li><strong>Researcher</strong>searches and keeps sources</li>
+                <li><strong>Writer</strong>drafts the document</li>
+                <li><strong>Critic</strong>challenges the evidence</li>
+                <li><strong>Publisher</strong>posts the approved version</li>
+                <li><strong>Mail operator</strong>drafts, never sends</li>
+              </ol>
             </div>
-          </aside>
+          </article>
+          <article class="window feature">
+            <div class="window-bar"><span>Masters-Dissertation</span><span class="window-dots" aria-hidden="true"><i></i><i></i></span></div>
+            <div class="feature-body">
+              <h3>Robust ML for Financial Fraud Detection</h3>
+              <p>Four models compared on more than a million transactions from three public datasets, then attacked. Undefended models were fooled 76&ndash;93% of the time.</p>
+              <p class="feature-tags">CatBoost / Adversarial ML / Jupyter</p>
+              <a class="button" href="https://github.com/Anshul261/Masters-Dissertation" target="_blank" rel="noreferrer">View Fraud Detection <span aria-hidden="true">&#8599;</span></a>
+            </div>
+          </article>
+          <article class="window feature">
+            <div class="window-bar"><span>Agentic-AI-AGNO</span><span class="window-dots" aria-hidden="true"><i></i><i></i></span></div>
+            <div class="feature-body">
+              <h3>Agentic AI AGNO</h3>
+              <p>One coordinator over specialist agents for document search, web research, data analysis, stock insights, and invoice processing.</p>
+              <p class="feature-tags">Agno / MCP / DuckDB / REST API</p>
+              <a class="button" href="https://github.com/Anshul261/Agentic-AI-AGNO" target="_blank" rel="noreferrer">View Agentic AI AGNO <span aria-hidden="true">&#8599;</span></a>
+            </div>
+          </article>
+        </div>
 
-          <div class="project-list" data-project-list>
-            <!-- Static fallback; replaced by the live GitHub list once it loads. -->
-            <a class="project-row is-current" data-category="research" data-preview-number="01" data-preview-file="Bachelors_Dissertation" data-preview-type="Published research" data-preview-title="Early Detection of Cardiovascular Diseases" data-preview-note="Published by Springer in 2025. ML methods for earlier detection of cardiovascular disease." data-preview-lang="Jupyter" data-preview-stars="0" data-preview-updated="&mdash;" href="https://github.com/Anshul261/Bachelors_Dissertation" target="_blank" rel="noreferrer">
-              <span class="project-number">01</span><span class="project-copy"><strong>Early Detection of Cardiovascular Diseases</strong><small>Research / Springer publication / 2025</small></span><span class="project-arrow">&#8599;</span>
-            </a>
-            <a class="project-row" data-category="agents" data-preview-number="02" data-preview-file="workspace-council" data-preview-type="Governed agent team" data-preview-title="Workspace Council" data-preview-note="Research, critique, approval, and publishing in one coordinated system." data-preview-lang="TypeScript" data-preview-stars="1" data-preview-updated="&mdash;" href="https://github.com/Anshul261/workspace-council" target="_blank" rel="noreferrer">
-              <span class="project-number">02</span><span class="project-copy"><strong>Workspace Council</strong><small>Agno / MCP / AG-UI / CopilotKit</small></span><span class="project-arrow">&#8599;</span>
-            </a>
-            <a class="project-row" data-category="agents" data-preview-number="03" data-preview-file="Agentic-AI-AGNO" data-preview-type="Agent architecture" data-preview-title="Agentic AI AGNO" data-preview-note="Tools become decisions, not fixed pipeline steps." data-preview-lang="HTML" data-preview-stars="1" data-preview-updated="&mdash;" href="https://github.com/Anshul261/Agentic-AI-AGNO" target="_blank" rel="noreferrer">
-              <span class="project-number">03</span><span class="project-copy"><strong>Agentic AI AGNO</strong><small>MCP / Agents / Tool use</small></span><span class="project-arrow">&#8599;</span>
-            </a>
-            <a class="project-row" data-category="agents" data-preview-number="04" data-preview-file="agentic_rag" data-preview-type="Retrieval system" data-preview-title="Agentic RAG" data-preview-note="Retrieval becomes a choice inside the reasoning loop." data-preview-lang="TypeScript" data-preview-stars="0" data-preview-updated="&mdash;" href="https://github.com/Anshul261/agentic_rag" target="_blank" rel="noreferrer">
-              <span class="project-number">04</span><span class="project-copy"><strong>Agentic RAG</strong><small>TypeScript / Retrieval / LLMs</small></span><span class="project-arrow">&#8599;</span>
-            </a>
-            <a class="project-row" data-category="agents" data-preview-number="05" data-preview-file="data_agent" data-preview-type="Analytics agent" data-preview-title="Data Agent" data-preview-note="Natural language translated into structured analysis." data-preview-lang="TypeScript" data-preview-stars="0" data-preview-updated="&mdash;" href="https://github.com/Anshul261/data_agent" target="_blank" rel="noreferrer">
-              <span class="project-number">05</span><span class="project-copy"><strong>Data Agent</strong><small>TypeScript / Analytics / Automation</small></span><span class="project-arrow">&#8599;</span>
-            </a>
-            <a class="project-row" data-category="research" data-preview-number="06" data-preview-file="Masters-Dissertation" data-preview-type="Adversarial ML research" data-preview-title="Robust ML for Financial Fraud Detection" data-preview-note="Unified model baselines tested against black-box adversarial attacks." data-preview-lang="Jupyter" data-preview-stars="0" data-preview-updated="&mdash;" href="https://github.com/Anshul261/Masters-Dissertation" target="_blank" rel="noreferrer">
-              <span class="project-number">06</span><span class="project-copy"><strong>Robust ML for Financial Fraud Detection</strong><small>Jupyter / CatBoost / Adversarial ML</small></span><span class="project-arrow">&#8599;</span>
-            </a>
+        <div class="more-head">
+          <h3>More projects</h3>
+          <div class="filters" role="group" aria-label="Filter projects by category" data-filters>
+            <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">All <span data-count="all">4</span></button>
+            <button class="filter" type="button" data-filter="agents" aria-pressed="false">AI &amp; Agents <span data-count="agents">3</span></button>
+            <button class="filter" type="button" data-filter="research" aria-pressed="false" hidden>ML &amp; Research <span data-count="research">0</span></button>
+            <button class="filter" type="button" data-filter="tools" aria-pressed="false">Tools <span data-count="tools">1</span></button>
           </div>
         </div>
-        <div class="list-more"><button class="button" type="button" data-show-more hidden>Show all <span data-more-count></span></button></div>
+        <p class="sr-only" role="status" data-filter-status></p>
+        <div class="project-list" data-project-list>
+          <!-- Static fallback; replaced by the live GitHub list once it loads. -->
+            <a class="project-row" data-category="agents" href="https://github.com/Anshul261/agentic_rag" target="_blank" rel="noreferrer">
+              <strong>Agentic RAG</strong><span class="project-note">Retrieval becomes a choice inside the reasoning loop.</span><small>TypeScript / Retrieval / LLMs</small>
+            </a>
+            <a class="project-row" data-category="agents" href="https://github.com/Anshul261/data_agent" target="_blank" rel="noreferrer">
+              <strong>Data Agent</strong><span class="project-note">Natural language translated into structured analysis.</span><small>TypeScript / Analytics / Automation</small>
+            </a>
+            <a class="project-row" data-category="agents" href="https://github.com/Anshul261/pdf_inspector_improved" target="_blank" rel="noreferrer">
+              <strong>PDF Inspector+</strong><span class="project-note">Hybrid PDF extraction: Firecrawl pdf-inspector first, PaddleOCR-VL when the text layer fails.</span><small>Python / OCR / Document AI</small>
+            </a>
+            <a class="project-row" data-category="tools" href="https://github.com/Anshul261/stock_tracker" target="_blank" rel="noreferrer">
+              <strong>Stock Tracker</strong><span class="project-note">A superfast stock tracker built on the IBKR API.</span><small>HTML / IBKR / Realtime</small>
+            </a>
+        </div>
+        <div class="list-foot">
+          <p><span class="sync" data-sync-status>Saved list</span> <a href="https://github.com/Anshul261" target="_blank" rel="noreferrer">github.com/Anshul261</a></p>
+          <button class="button" type="button" data-show-more hidden>Show all <span data-more-count></span></button>
+        </div>
       </section>
 
       <section class="capabilities section" id="capabilities">
-        <header class="section-head compact">
-          <span class="eyebrow">02 / Expertise</span>
+        <header class="section-head">
           <h2>From raw context<br />to reliable action.</h2>
         </header>
         <ol class="capability-grid">
-          <li class="capability"><span>01</span><h3>Agentic systems</h3><p>Tool-using agents, MCP servers, retrieval pipelines, and evaluation harnesses that keep outputs grounded.</p></li>
-          <li class="capability"><span>02</span><h3>AI solution strategy</h3><p>Pre-sales discovery, solution architecture, and translating complex requirements into credible delivery plans.</p></li>
-          <li class="capability"><span>03</span><h3>Machine learning</h3><p>Feature work, model training, evaluation, and error analysis across supervised and deep learning.</p></li>
-          <li class="capability"><span>04</span><h3>Data foundations</h3><p>Analytics, statistics, and data engineering, because model quality rarely outruns data quality.</p></li>
+          <li class="capability"><h3>Agentic systems</h3><p>Tool-using agents, MCP servers, retrieval pipelines, and evaluation harnesses that keep outputs grounded.</p></li>
+          <li class="capability"><h3>AI solution strategy</h3><p>Pre-sales discovery, solution architecture, and translating complex requirements into credible delivery plans.</p></li>
+          <li class="capability"><h3>Machine learning</h3><p>Feature work, model training, evaluation, and error analysis across supervised and deep learning.</p></li>
+          <li class="capability"><h3>Data foundations</h3><p>Analytics, statistics, and data engineering, because model quality rarely outruns data quality.</p></li>
         </ol>
       </section>
 
-      <section class="publication section" id="research">
-        <div class="window publication-card">
-          <div class="window-bar"><span>published_research.txt</span><span class="window-dots" aria-hidden="true"><i></i><i></i></span></div>
-          <div class="publication-grid">
-            <div class="publication-side"><span class="eyebrow">03 / Published research</span><p>Springer &middot; 2025</p></div>
-            <h2>Early Detection of Cardiovascular Diseases</h2>
-            <div class="publication-copy">
-              <p>A research chapter connecting predictive analytics and machine learning methods to earlier cardiovascular disease detection.</p>
-              <a class="button primary" href="https://link.springer.com/chapter/10.1007/978-981-96-1758-6_29" target="_blank" rel="noreferrer">Read publication <span aria-hidden="true">&#8599;</span></a>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <section class="background section" id="background">
-        <header class="section-head compact">
-          <span class="eyebrow">04 / Background</span>
+        <header class="section-head">
           <h2>Data roots.<br />Applied AI focus.</h2>
         </header>
         <div class="timeline">
@@ -290,18 +306,17 @@
       </section>
 
       <section class="contact section" id="contact">
-        <span class="eyebrow">05 / Contact</span>
         <p class="prompt"><span class="prompt-sign">$</span> echo "Have a difficult AI problem?"</p>
         <h2>Let's make it<br /><em>work.</em><span class="cursor cursor-lg" aria-hidden="true"></span></h2>
         <div class="contact-footer">
           <button class="button primary" type="button" data-copy="anshulraj@gmail.com" aria-describedby="copy-status"><span class="copy-address">anshulraj@gmail.com</span><span data-copy-verb>Copy</span></button>
           <div class="social-links"><a href="https://www.linkedin.com/in/anshul-raj-372740202/" target="_blank" rel="noreferrer">LinkedIn &#8599;</a><a href="https://github.com/Anshul261" target="_blank" rel="noreferrer">GitHub &#8599;</a></div>
         </div>
-        <p class="copy-status eyebrow" id="copy-status" role="status" data-copy-status>Copies the address to your clipboard.</p>
+        <p class="copy-status" id="copy-status" role="status" data-copy-status>Copies the address to your clipboard.</p>
       </section>
     </main>
 
     <footer class="footer"><p>&copy; <span data-year>2026</span> Anshul Raj</p><p>AI developer / UAE</p><a href="#home">Back to top &uarr;</a></footer>
-    <script src="script.js?v=3" defer></script>
+    <script src="script.js?v=4" defer></script>
   </body>
 </html>

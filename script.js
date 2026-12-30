@@ -10,25 +10,24 @@ const LIST_LIMIT = 8;
   Stars, language, description and last-updated always come live from GitHub.
 */
 const PORTFOLIO_TOPIC = "portfolio";
-const CACHE_VERSION = "repos:v3";
+const CACHE_VERSION = "repos:v4";
 
-/* Hand-written copy for key projects. Everything else is derived from GitHub. */
+/* Hand-written copy for key projects. Everything else is derived from GitHub.
+   `featured` repos have their own block in index.html, so the "More projects" list skips them. */
 const OVERRIDES = {
-  "workspace-council": { title: "Workspace Council", type: "Governed agent team", note: "Research, critique, approval, and publishing in one coordinated system.", tags: "Agno / MCP / AG-UI / CopilotKit", category: "agents", featured: true, rank: 2 },
-  "agentic-ai-agno": { title: "Agentic AI AGNO", type: "Agent architecture", note: "Tools become decisions, not fixed pipeline steps.", tags: "MCP / Agents / Tool use", category: "agents", featured: true, rank: 4 },
-  agentic_rag: { title: "Agentic RAG", type: "Retrieval system", note: "Retrieval becomes a choice inside the reasoning loop.", tags: "TypeScript / Retrieval / LLMs", category: "agents" },
-  data_agent: { title: "Data Agent", type: "Analytics agent", note: "Natural language translated into structured analysis.", tags: "TypeScript / Analytics / Automation", category: "agents" },
-  "masters-dissertation": { title: "Robust ML for Financial Fraud Detection", type: "Adversarial ML research", note: "Unified model baselines tested against black-box adversarial attacks.", tags: "Jupyter / CatBoost / Adversarial ML", category: "research", featured: true, rank: 3 },
-  pdf_inspector_improved: { title: "PDF Inspector+", type: "Document AI", note: "Hybrid PDF extraction: Firecrawl pdf-inspector first, PaddleOCR-VL when the text layer fails.", tags: "Python / OCR / Document AI", category: "agents" },
-  grammar_smol: { title: "Grammar Smol", type: "Small language model", note: "A small, fast model for grammar and sentence correction.", tags: "SLM / Fine-tuning / NLP", category: "research" },
-  systemone_demos: { title: "SystemOne Demos", type: "Applied use cases", note: "Use cases built on Jev / SystemOne models.", tags: "Python / LLMs / Demos", category: "agents" },
-  mail_agent: { title: "Mail Agent", type: "Email agent", note: "An agent that reads, triages, and analyses email.", tags: "Python / Agents / Email", category: "agents" },
-  mlops_demo: { title: "MLOps Demo", type: "MLOps pipeline", note: "End-to-end MLOps for traditional ML, tracked with MLflow and DVC.", tags: "Python / MLflow / DVC", category: "research" },
-  stock_tracker: { title: "Stock Tracker", type: "Market tool", note: "A superfast stock tracker built on the IBKR API.", tags: "HTML / IBKR / Realtime", category: "tools" },
-  bachelors_dissertation: { title: "Early Detection of Cardiovascular Diseases", type: "Published research", note: "Published by Springer in 2025. ML methods for earlier detection of cardiovascular disease.", tags: "Research / Springer publication / 2025", category: "research", featured: true, rank: 1, badge: "Published" },
+  "workspace-council": { title: "Workspace Council", note: "Research, critique, approval, and publishing in one coordinated system.", tags: "Agno / MCP / AG-UI / CopilotKit", category: "agents", featured: true },
+  "agentic-ai-agno": { title: "Agentic AI AGNO", note: "Tools become decisions, not fixed pipeline steps.", tags: "MCP / Agents / Tool use", category: "agents", featured: true },
+  agentic_rag: { title: "Agentic RAG", note: "Retrieval becomes a choice inside the reasoning loop.", tags: "TypeScript / Retrieval / LLMs", category: "agents" },
+  data_agent: { title: "Data Agent", note: "Natural language translated into structured analysis.", tags: "TypeScript / Analytics / Automation", category: "agents" },
+  "masters-dissertation": { title: "Robust ML for Financial Fraud Detection", note: "Unified model baselines tested against black-box adversarial attacks.", tags: "Jupyter / CatBoost / Adversarial ML", category: "research", featured: true },
+  pdf_inspector_improved: { title: "PDF Inspector+", note: "Hybrid PDF extraction: Firecrawl pdf-inspector first, PaddleOCR-VL when the text layer fails.", tags: "Python / OCR / Document AI", category: "agents" },
+  grammar_smol: { title: "Grammar Smol", note: "A small, fast model for grammar and sentence correction.", tags: "SLM / Fine-tuning / NLP", category: "research" },
+  systemone_demos: { title: "SystemOne Demos", note: "Use cases built on Jev / SystemOne models.", tags: "Python / LLMs / Demos", category: "agents" },
+  mail_agent: { title: "Mail Agent", note: "An agent that reads, triages, and analyses email.", tags: "Python / Agents / Email", category: "agents" },
+  mlops_demo: { title: "MLOps Demo", note: "End-to-end MLOps for traditional ML, tracked with MLflow and DVC.", tags: "Python / MLflow / DVC", category: "research" },
+  stock_tracker: { title: "Stock Tracker", note: "A superfast stock tracker built on the IBKR API.", tags: "HTML / IBKR / Realtime", category: "tools" },
+  bachelors_dissertation: { title: "Early Detection of Cardiovascular Diseases", note: "Published by Springer in 2025. ML methods for earlier detection of cardiovascular disease.", tags: "Research / Springer publication / 2025", category: "research", featured: true },
 };
-
-const CATEGORY_LABEL = { agents: "AI & agents", research: "ML & research", tools: "Tooling" };
 
 const storage = {
   get(area, key) {
@@ -47,7 +46,6 @@ const storage = {
   },
 };
 
-const pad2 = (n) => String(n).padStart(2, "0");
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ==========================================================================
@@ -88,18 +86,12 @@ function toProject(repo) {
   const category = o.category || categorise(repo);
   const lang = repo.language === "Jupyter Notebook" ? "Jupyter" : repo.language || "—";
   return {
-    file: repo.name,
     url: repo.html_url,
     title: o.title || humanise(repo.name),
-    type: o.type || CATEGORY_LABEL[category],
     note: o.note || repo.description || "Work in progress. Read the source on GitHub.",
     tags: o.tags || [lang, ...(repo.topics || []).filter((t) => t !== PORTFOLIO_TOPIC).slice(0, 2)].filter((t) => t && t !== "—").join(" / ") || "Repository",
     category,
     featured: Boolean(o.featured),
-    rank: o.rank || 0,
-    badge: o.badge || (o.featured ? "Featured" : ""),
-    lang,
-    stars: repo.stargazers_count || 0,
     pushed: repo.pushed_at,
   };
 }
@@ -125,8 +117,7 @@ async function fetchRepos() {
     .filter((r) => !r.fork && !r.private)
     .filter((r) => OVERRIDES[r.name.toLowerCase()] || (r.topics || []).includes(PORTFOLIO_TOPIC))
     .map(toProject)
-    // Pinned projects (rank) first, in order; everything else by latest activity.
-    .sort((a, b) => (a.rank || 99) - (b.rank || 99) || new Date(b.pushed) - new Date(a.pushed));
+    .sort((a, b) => new Date(b.pushed) - new Date(a.pushed));
 
   storage.set("sessionStorage", CACHE_VERSION, JSON.stringify({ at: Date.now(), repos }));
   return repos;
@@ -395,7 +386,7 @@ document.addEventListener("click", (event) => {
 });
 
 /* ==========================================================================
-   Projects: render, filter, preview
+   Projects: render and filter
    ========================================================================== */
 
 const list = document.querySelector("[data-project-list]");
@@ -404,34 +395,11 @@ const filterStatus = document.querySelector("[data-filter-status]");
 const showMore = document.querySelector("[data-show-more]");
 const moreCount = document.querySelector("[data-more-count]");
 const syncStatus = document.querySelector("[data-sync-status]");
-const repoCount = document.querySelector("[data-repo-count]");
-const preview = document.querySelector(".project-preview");
-const previewSlots = {};
-["number", "file", "type", "title", "note", "lang", "stars", "updated"].forEach((key) => {
-  previewSlots[key] = preview?.querySelector(`[data-preview-${key}]`);
-});
 
 let activeFilter = "all";
 let expanded = false;
-let previewTimer;
 
 const rows = () => [...(list?.querySelectorAll(".project-row") || [])];
-
-function setProjectPreview(row) {
-  rows().forEach((item) => item.classList.toggle("is-current", item === row));
-  if (!preview || !row) return;
-
-  preview.classList.remove("is-changing");
-  void preview.offsetWidth; // restart the flicker animation
-  preview.classList.add("is-changing");
-  clearTimeout(previewTimer);
-  previewTimer = setTimeout(() => preview.classList.remove("is-changing"), 400);
-
-  Object.entries(previewSlots).forEach(([key, slot]) => {
-    const value = row.dataset[`preview${key.charAt(0).toUpperCase()}${key.slice(1)}`];
-    if (slot && value !== undefined) slot.textContent = value;
-  });
-}
 
 function applyFilter() {
   const all = rows();
@@ -445,9 +413,6 @@ function applyFilter() {
     showMore.hidden = !limited;
     if (moreCount) moreCount.textContent = `(${matching.length})`;
   }
-
-  const current = all.find((row) => row.classList.contains("is-current") && !row.classList.contains("is-hidden"));
-  if (!current && matching[0]) setProjectPreview(matching[0]);
 
   const shown = matching.filter((row) => !row.classList.contains("is-hidden")).length;
   if (filterStatus) filterStatus.textContent = `Showing ${shown} of ${matching.length} ${matching.length === 1 ? "project" : "projects"}.`;
@@ -470,58 +435,28 @@ showMore?.addEventListener("click", () => {
   applyFilter();
 });
 
-function bindRow(row) {
-  row.addEventListener("pointerenter", () => setProjectPreview(row));
-  row.addEventListener("focus", () => setProjectPreview(row));
-}
-
-function buildRow(project, index) {
+function buildRow(project) {
   const a = document.createElement("a");
   a.className = "project-row stepin";
   a.href = project.url;
   a.target = "_blank";
   a.rel = "noreferrer";
-  Object.assign(a.dataset, {
-    category: project.category,
-    previewNumber: pad2(index + 1),
-    previewFile: project.file,
-    previewType: project.type,
-    previewTitle: project.title,
-    previewNote: project.note,
-    previewLang: project.lang,
-    previewStars: String(project.stars),
-    previewUpdated: timeAgo(project.pushed),
-  });
+  a.dataset.category = project.category;
 
-  const num = document.createElement("span");
-  num.className = "project-number";
-  num.textContent = pad2(index + 1);
+  const title = document.createElement("strong");
+  title.textContent = project.title;
+  const note = document.createElement("span");
+  note.className = "project-note";
+  note.textContent = project.note;
+  const meta = document.createElement("small");
+  meta.textContent = `${project.tags} · updated ${timeAgo(project.pushed)}`;
 
-  const copy = document.createElement("span");
-  copy.className = "project-copy";
-  const strong = document.createElement("strong");
-  strong.textContent = project.title;
-  if (project.badge) {
-    const badge = document.createElement("span");
-    badge.className = "badge";
-    badge.textContent = project.badge;
-    if (project.badge === "Published") badge.classList.add("badge-published");
-    strong.append(badge);
-  }
-  const small = document.createElement("small");
-  small.textContent = `${project.tags} · ${timeAgo(project.pushed)}`;
-  copy.append(strong, small);
-
-  const arrow = document.createElement("span");
-  arrow.className = "project-arrow";
-  arrow.setAttribute("aria-hidden", "true");
-  arrow.textContent = "↗";
-
-  a.append(num, copy, arrow);
+  a.append(title, note, meta);
   return a;
 }
 
-function renderProjects(projects) {
+function renderProjects(repos) {
+  const projects = repos.filter((p) => !p.featured);
   if (!list || !projects.length) return;
 
   const counts = { all: projects.length, agents: 0, research: 0, tools: 0 };
@@ -529,24 +464,19 @@ function renderProjects(projects) {
   filterButtons.forEach((btn) => {
     const key = btn.dataset.filter;
     const slot = btn.querySelector("[data-count]");
-    if (slot) slot.textContent = pad2(counts[key] || 0);
+    if (slot) slot.textContent = String(counts[key] || 0);
     btn.hidden = key !== "all" && !counts[key];
   });
 
   list.replaceChildren(...projects.map(buildRow));
-  rows().forEach(bindRow);
   observeSteps(rows());
-  if (repoCount) repoCount.textContent = pad2(projects.length);
   if (syncStatus) {
     syncStatus.textContent = "Live from GitHub";
     syncStatus.classList.add("is-live");
   }
 
-  setProjectPreview(rows()[0]);
   applyFilter();
 }
-
-rows().forEach(bindRow);
 
 reposPromise.then(renderProjects).catch(() => {
   if (syncStatus) syncStatus.textContent = "GitHub unreachable, showing saved list";
