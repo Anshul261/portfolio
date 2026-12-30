@@ -53,7 +53,11 @@
           if (!booted) root.classList.add("booting");
           // Failsafe: never leave the page covered if script.js fails to load.
           setTimeout(function () {
-            if (!root.classList.contains("intro-open")) root.classList.remove("intro-pending");
+            if (!root.classList.contains("intro-open")) {
+              root.classList.remove("intro-pending");
+              root.classList.add("intro-missed");
+              if (window.sound) window.sound.setActive(false);
+            }
             root.classList.remove("booting");
           }, 6000);
         }
@@ -68,7 +72,7 @@
       rel="stylesheet"
     />
     <link rel="preload" as="image" href="images/keeper.png?v=2" />
-    <link rel="stylesheet" href="styles.css?v=9" />
+    <link rel="stylesheet" href="styles.css?v=10" />
 
     <script type="application/ld+json">
       {
@@ -129,7 +133,7 @@
             <li><button type="button" data-go="#contact"><span class="opt-key">4</span><span class="opt-label">Send a message</span><span class="opt-hint">Contact</span></button></li>
             <li><button type="button" data-go="#home"><span class="opt-key">5</span><span class="opt-label">I'll find my own way</span><span class="opt-hint">Enter site</span></button></li>
           </ol>
-          <p class="intro-help"><span>&uarr;&darr; choose</span><span>Enter select</span><span>Esc skip</span><button type="button" data-sound-toggle aria-keyshortcuts="m"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Music <span data-sound-label>on</span></span><kbd>M</kbd></button></p>
+          <p class="intro-help"><span>&uarr;&darr; choose</span><span>Enter select</span><span>Esc skip</span><button type="button" data-sound-toggle aria-keyshortcuts="m"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span data-sound-label>Start music</span><kbd>M</kbd></button></p>
         </div>
       </div>
     </div>
@@ -187,7 +191,7 @@
         <button type="button" data-theme-toggle aria-label="Switch to light theme"><span data-theme-label>Light</span></button>
       </footer>
     </main>
-    <script src="sound.js?v=4" defer></script>
-    <script src="script.js?v=8" defer></script>
+    <script src="sound.js?v=5" defer></script>
+    <script src="script.js?v=9" defer></script>
   </body>
 </html>
