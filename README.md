@@ -7,7 +7,8 @@ on Cloudflare Pages at https://anshulraj.lucidlab.app/
 
 A dramatic entrance, then a quiet page. The boot screen and the Keeper are a black game screen
 in VT323. The page behind it is one narrow column of Geist Mono: grey text, white names, and one
-large bold line for the published paper. Blue `#0070f3` is the only accent. All colours are tokens
+large bold line for the published paper. Blue is the only accent and marks
+what matters: the tagline, the paper, its 93% result and the top three projects. All colours are tokens
 at the top of `styles.css`.
 
 ## Game-style intro

@@ -9,6 +9,8 @@
   --muted: #4d4d4d;       /* body */
   --accent: #0070f3;      /* link */
   --accent-text: #0761d1; /* link-deep */
+  --hi: #0061d6;          /* blue for text */
+  --glint: #6db3ff;
   --accent-ink: #ffffff;  /* on-primary */
   --glow: transparent;
   --scan: rgba(0, 0, 0, 0.025);
@@ -26,6 +28,8 @@
   --muted: #969696;
   --accent: #0070f3;
   --accent-text: #d3e5ff;
+  --hi: #4da3ff;
+  --glint: #d9ecff;
   --accent-ink: #ffffff;
   --glow: rgba(0, 112, 243, 0.45);
   --scan: rgba(0, 0, 0, 0.14);
@@ -80,8 +84,20 @@ img { display: block; max-width: 100%; }
 .page h2 { margin-bottom: .4rem; font-weight: 400; }
 .page b { color: var(--ink); font-weight: 500; }
 .page a, .page button { padding: 0; border: 0; background: none; color: var(--ink); font: inherit; font-weight: 500; text-align: left; text-decoration: none; cursor: pointer; transition: color 140ms; }
-.page a:hover, .page button:hover { color: var(--accent-text); text-decoration: underline; text-underline-offset: .3em; }
+.page a:hover, .page button:hover { color: var(--hi); text-decoration: underline; text-underline-offset: .3em; }
 .page .paper { display: block; margin-bottom: .75rem; font-size: clamp(1.7rem, 5.4vw, 2.5rem); font-weight: 700; line-height: 1.15; letter-spacing: -.045em; text-wrap: balance; }
+
+/* Blue marks what matters: the promise, the paper, its result, and the top three projects. */
+.page em { color: var(--hi); font-style: normal; font-weight: 500; }
+.page .cursor { width: .5em; height: 1.05em; vertical-align: -.18em; }
+.page .paper { background: linear-gradient(100deg, var(--hi) 44%, var(--glint) 50%, var(--hi) 56%) 100% 0 / 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; }
+.page .paper:hover { color: transparent; text-decoration-color: var(--hi); }
+.page mark { margin-left: -.3em; padding: .1em .3em; background: linear-gradient(#0070f3, #0070f3) 0 0 / 100% 100% no-repeat; color: #ffffff; font-weight: 600; }
+[data-project-list] li:not([data-latest]) a { color: var(--hi); }
+.rows a::after { content: "\2197"; display: inline-block; margin-left: .4em; color: var(--hi); opacity: 0; transform: translate(-6px, 4px); transition: opacity 160ms, transform 160ms var(--ease); }
+.rows li:hover a::after, .rows a:focus-visible::after { opacity: 1; transform: none; }
+.rows li span { transition: color 160ms; }
+.rows li:hover span { color: var(--ink); }
 .rows { list-style: none; }
 .rows li { display: grid; grid-template-columns: 12.5rem 1fr; gap: 0 1rem; padding: .1rem 0; }
 .links { display: flex; flex-wrap: wrap; gap: .5rem 2rem; }
@@ -98,6 +114,14 @@ img { display: block; max-width: 100%; }
 .page > :nth-child(4) { --n: 3; }
 .page > :nth-child(5) { --n: 4; }
 .page > :nth-child(6) { --n: 5; }
+.js:not(.intro-open):not(.intro-pending) .page mark { animation: marker .6s var(--ease) .75s backwards; }
+.js:not(.intro-open):not(.intro-pending) .paper { animation: glint 7s ease-in-out 1.4s infinite; }
+.js:not(.intro-open):not(.intro-pending) [data-project-list] li { animation: rise .4s var(--ease) backwards; animation-delay: calc(.35s + var(--r, 0) * 60ms); }
+[data-project-list] li:nth-child(2) { --r: 1; }
+[data-project-list] li:nth-child(3) { --r: 2; }
+[data-project-list] li:nth-child(4) { --r: 3; }
+[data-project-list] li:nth-child(5) { --r: 4; }
+[data-project-list] li:nth-child(6) { --r: 5; }
 .page > * { transition: opacity 500ms; }
 .page.is-guiding > :not(.is-guided) { opacity: .25; }
 
@@ -213,6 +237,8 @@ img { display: block; max-width: 100%; }
 }
 
 /* ---------- motion ---------- */
+@keyframes marker { from { background-size: 0 100%; color: var(--muted); } }
+@keyframes glint { 0% { background-position: 100% 0; } 30%, 100% { background-position: 0 0; } }
 @keyframes blink { 50% { opacity: 0; } }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @keyframes crt-on { 0% { opacity: 0; transform: scaleY(.02); filter: brightness(3); } 60% { opacity: 1; transform: scaleY(1.02); } 100% { transform: none; filter: none; } }
