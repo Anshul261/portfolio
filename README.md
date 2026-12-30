@@ -8,9 +8,10 @@ on Cloudflare Pages at https://anshulraj.lucidlab.app/
 Retro-minimal, in Vercel's palette (colours taken from the Vercel DESIGN.md in
 awesome-design-md): ink `#171717`, canvas `#fafafa` / `#ffffff`, gray steps
 `#4d4d4d` / `#888888` / `#a1a1a1` / `#ebebeb`, and Link Blue `#0070f3` as the single
-accent. Dark mode is black with `#171717` panels. VT323 is the display face, IBM Plex
-Mono the text face. Faint scanlines, window chrome, and a blinking cursor carry the
-retro feel; generous whitespace keeps it minimal. All colours are tokens at the top of
+accent. Dark mode is black with `#171717` panels. Geist sets everything people
+read (800 weight for headings), Geist Mono the terminal details, and VT323 only the
+Keeper, the boot screen and the logo. Scanlines show on the Keeper's screen only. Window
+chrome and a blinking cursor carry the retro feel on the page. All colours are tokens at the top of
 `styles.css`.
 
 ## Game-style intro
