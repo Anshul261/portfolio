@@ -362,14 +362,14 @@ window.addEventListener("keydown", (event) => {
 document.querySelector("[data-open-intro]")?.addEventListener("click", () => openIntro(true));
 
 /* ==========================================================================
-   Sound: off by default, remembered per browser (see sound.js)
+   Sound: on by default, the choice is remembered per browser (see sound.js)
    ========================================================================== */
 
 const soundToggles = document.querySelectorAll("[data-sound-toggle]");
 
 function paintSound() {
   document.querySelectorAll("[data-sound-label]").forEach((label) => (label.textContent = sound.isOn() ? "on" : "off"));
-  root.classList.toggle("sound-on", sound.isOn());
+  root.classList.toggle("sound-on", sound.isPlaying()); // bars move only while it is audible
 }
 
 async function toggleSound() {
@@ -383,6 +383,8 @@ window.addEventListener("keydown", (event) => {
   if (event.key.toLowerCase() !== "m" || event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
   if (sound.supported && !root.classList.contains("booting")) toggleSound();
 });
+
+sound.onChange = paintSound;
 
 soundToggles.forEach((button) => {
   button.hidden = !sound.supported;

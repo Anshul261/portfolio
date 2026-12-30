@@ -1,5 +1,5 @@
 /* Menu sounds, synthesised with Web Audio, over an original synth loop (audio/loop.mp3).
-   Off until the visitor turns them on. All notes are A minor pentatonic so overlaps stay in key. */
+   On by default, starting at the first click, tap or key press; the off switch is remembered. All notes are A minor pentatonic so overlaps stay in key. */
 (function () {
   const A2 = 110, C3 = 130.8, D3 = 146.8, E3 = 164.8, A3 = 220, A4 = 440, C5 = 523.3, E5 = 659.3, G5 = 784, A5 = 880;
 
@@ -47,10 +47,10 @@
   const scheduleVoice = (ctx, out, at, char) => note(ctx, out, at, [VOICE[char.charCodeAt(0) % VOICE.length], 0, 0.08, 0.11]);
 
   const supported = "AudioContext" in window;
-  let on = false;
+  let on = supported;
   try {
-    on = supported && localStorage.getItem("sound") === "on";
-  } catch { /* storage unavailable; stay silent */ }
+    if (localStorage.getItem("sound") === "off") on = false;
+  } catch { /* storage unavailable; keep the default */ }
   let ctx;
   let out;
   let music;
@@ -86,16 +86,25 @@
   }
 
   // Browsers only start audio from a click, tap or key press.
-  async function unlock() {
-    if (!on) return;
+  let starting;
+  function unlock() {
+    if (!on || ctx?.state === "running") return starting;
     if (!ctx) {
       ctx = new AudioContext();
+      ctx.onstatechange = () => window.sound.onChange?.();
       out = createOutput(ctx);
       startMusic();
     }
-    if (ctx.state === "suspended") await ctx.resume();
+    starting = ctx.resume();
+    return starting;
   }
-  ["pointerdown", "keydown"].forEach((type) => window.addEventListener(type, unlock));
+  // The switch and the M key handle themselves in toggle(), so a first press starts the music.
+  const isSwitch = (event) => event.key?.toLowerCase() === "m" || event.target.closest?.("[data-sound-toggle]");
+  ["pointerdown", "pointerup", "keydown"].forEach((type) =>
+    window.addEventListener(type, (event) => {
+      if (!isSwitch(event)) unlock();
+    })
+  );
 
   // Go quiet while the tab is in the background.
   document.addEventListener("visibilitychange", () => {
@@ -109,14 +118,20 @@
   window.sound = {
     supported,
     isOn: () => on,
+    isPlaying: ready,
     play(name) {
-      if (ready()) schedule(ctx, out, ctx.currentTime, name);
+      // The first press may still be waking the audio up, so wait for it.
+      if (on && ctx) starting.then(() => ready() && schedule(ctx, out, ctx.currentTime, name));
     },
     speak(char) {
       if (ready()) scheduleVoice(ctx, out, ctx.currentTime, char);
     },
     setMusicLevel,
     async toggle() {
+      if (on && !ready()) {
+        await unlock();
+        return on;
+      }
       on = !on;
       try {
         localStorage.setItem("sound", on ? "on" : "off");

@@ -27,8 +27,9 @@ Once per browser session:
 The menu can be reopened any time from **Menu** in the nav. Visitors who prefer reduced
 motion skip the boot and intro and land on the page directly.
 
-**Sound** is off by default. **Sound** in the nav, or the **M** key anywhere, turns it on, and the
-choice is remembered in that browser.
+**Sound** is on by default. Browsers block audio until the first click, tap or key press, so
+it starts then. **Sound** in the nav, or the **M** key anywhere, turns it off, and the choice
+is remembered in that browser.
 
 ## Projects are pulled from GitHub
 
@@ -54,8 +55,8 @@ The four "More projects" rows in `index.html` are the no-JS / GitHub-unreachable
 - `index.html` page content, metadata, boot screen markup, static project fallback.
 - `styles.css` design tokens, both themes, layout, boot screen, responsive rules.
 - `script.js` GitHub pull, boot sequence, theme toggle, nav, filters, copy.
-- `sound.js` menu sounds, synthesised with Web Audio, and playback of the music loop. Off
-  until the visitor turns them on; the loop is only downloaded then.
+- `sound.js` menu sounds, synthesised with Web Audio, and playback of the music loop. On
+  by default; the loop is downloaded at the first click, tap or key press.
 - `audio/loop.mp3` original 38 second synth loop, made by `tools/music.py`.
 - `tools/` Python that draws the Keeper and renders the loop (numpy, scipy, pillow).
 - `_headers` security and caching headers, read automatically by Cloudflare Pages.
